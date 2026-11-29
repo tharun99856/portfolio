@@ -12,6 +12,7 @@ import SmoothScroll from '@/components/crt/SmoothScroll'
 import Boot from '@/components/crt/Boot'
 import Osd from '@/components/crt/Osd'
 import Archivist from '@/components/crt/Archivist'
+import LiquidLens from '@/components/crt/LiquidLens'
 import { SITE_ORIGIN, SITE_NAME, SITE_DESCRIPTION, PORTRAIT, HERO_SHOT, OG_IMAGE, PERSON_ID, imageObject } from '@/lib/site'
 import { CONTACT } from '@/lib/content'
 import { LINKS } from '@/lib/portfolio-data'
@@ -101,6 +102,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <Osd />
         {children}
         <SmoothScroll />
+        <LiquidLens />
         <Archivist />
         <div className="crt-overlay" aria-hidden="true" />
         <Boot />

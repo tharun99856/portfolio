@@ -6,6 +6,7 @@ import { CONTACT } from '@/lib/content'
 import Constellation from '@/components/crt/Constellation'
 import DitherImage from '@/components/crt/DitherImage'
 import AskKey from '@/components/crt/AskKey'
+import Wire from '@/components/crt/Wire'
 
 export const metadata: Metadata = { alternates: { canonical: '/' } }
 
@@ -28,7 +29,7 @@ export default function Hub() {
   return (
     <main id="main" className="hub">
       <section className="wrap hub-intro">
-        <h1 className="emboss hub-name" data-reveal>{HERO.name}</h1>
+        <h1 className="emboss hub-name" data-reveal><Wire lens>{HERO.name}</Wire></h1>
         <p className="hub-role" data-reveal style={{ '--d': '120ms' } as React.CSSProperties}>
           {HERO.title} <span>/</span> {HERO.subtitle}
         </p>
@@ -42,6 +43,7 @@ export default function Hub() {
           <Constellation
             variant="hub"
             spokes
+            scatter
             nodes={nodes}
             edges={[]}
             centerLabel="Portrait of Tharun Rathod"

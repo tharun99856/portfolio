@@ -66,7 +66,7 @@ export function Crumbs({ trail }) {
         {trail.map((t, i) => (
           <span key={t.label}>
             {i > 0 && <span aria-hidden="true" className="crumb-sep">/</span>}
-            {t.href ? <Link href={t.href}>{t.label}</Link> : <span aria-current="page">{t.label}</span>}
+            {t.href ? <Link href={t.href} transitionTypes={t.types}>{t.label}</Link> : <span aria-current="page">{t.label}</span>}
           </span>
         ))}
       </nav>
@@ -77,8 +77,8 @@ export function Crumbs({ trail }) {
 export function StepNav({ prev, next }) {
   return (
     <nav className="stepnav" aria-label="More">
-      {prev ? <Link href={prev.href} className="glass"><small>← Previous</small><b>{prev.title}</b></Link> : <span />}
-      {next ? <Link href={next.href} className="glass is-next"><small>Next →</small><b>{next.title}</b></Link> : <span />}
+      {prev ? <Link href={prev.href} transitionTypes={prev.types} className="glass"><small>← Previous</small><b>{prev.title}</b></Link> : <span />}
+      {next ? <Link href={next.href} transitionTypes={next.types} className="glass is-next"><small>Next →</small><b>{next.title}</b></Link> : <span />}
     </nav>
   );
 }

@@ -1,16 +1,38 @@
 'use client';
 
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, ViewTransition } from 'react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 import Wire from './Wire';
+import { boxName, FLY_IN } from './fly';
+import { scatter as scatterPortrait } from './phosphor';
 
 // Boxes laid out by CSS grid; links drawn as curves between their centres in an
 // SVG underneath. Hovering or focusing a box switches it — and every box it is
 // linked to — into wireframe, and lights the links with what they share.
+// With `fly`, each box shares a view-transition name with its page, so opening
+// it grows the box into the page. With `scatter` (the home map), opening a box
+// first breaks the centre portrait into pixels that run down that box's cable.
 
 const useIso = typeof window !== 'undefined' ? useLayoutEffect : useEffect;
 
-export default function Constellation({ nodes, edges, center = null, centerLabel, variant = 'grid', spokes = false }) {
+// The page behind swells around the box you opened.
+const onScreen = (el) => {
+  const r = el.getBoundingClientRect();
+  const visible = Math.max(0, Math.min(r.bottom, window.innerHeight) - Math.max(r.top, 0));
+  return r.height > 0 && visible / r.height > 0.4;
+};
+
+const aimFly = (e) => {
+  const main = e.currentTarget.closest('main');
+  if (!main) return;
+  const m = main.getBoundingClientRect(), b = e.currentTarget.getBoundingClientRect();
+  document.documentElement.style.setProperty('--fly-origin', `${Math.round(b.left + b.width / 2 - m.left)}px ${Math.round(b.top + b.height / 2 - m.top)}px`);
+};
+
+export default function Constellation({ nodes, edges, center = null, centerLabel, variant = 'grid', spokes = false, fly = false, scatter = false }) {
+  const router = useRouter();
+  const run = useRef(null);
   const wrap = useRef(null);
   const refs = useRef({});
   const [pos, setPos] = useState({});
@@ -52,7 +74,26 @@ export default function Constellation({ nodes, edges, center = null, centerLabel
     const len = Math.hypot(dx, dy) || 1;
     const bend = (i % 2 ? 1 : -1) * Math.min(60, len * 0.12);
     const cx = mx - (dy / len) * bend, cy = my + (dx / len) * bend;
-    return { d: `M${a.x},${a.y} Q${cx},${cy} ${b.x},${b.y}`, lx: 0.25 * a.x + 0.5 * cx + 0.25 * b.x, ly: 0.25 * a.y + 0.5 * cy + 0.25 * b.y };
+    return { d: `M${a.x},${a.y} Q${cx},${cy} ${b.x},${b.y}`, cx, cy, lx: 0.25 * a.x + 0.5 * cx + 0.25 * b.x, ly: 0.25 * a.y + 0.5 * cy + 0.25 * b.y };
+  };
+
+  useEffect(() => () => { run.current?.cancel(); run.current = null; }, []);
+
+  // Plain clicks on the home map play the scatter, then change page. A second
+  // click while it plays lets the link go straight through.
+  const onScatter = (n, k) => (e) => {
+    if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (run.current) { run.current.cancel(); run.current = null; return; }
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const canvas = wrap.current?.querySelector('.cst-core canvas.is-ready');
+    const a = pos.__center, b = pos[n.id];
+    if (!canvas || !a || !b || !onScreen(canvas) || !onScreen(e.currentTarget)) return;
+    e.preventDefault();
+    const base = wrap.current.getBoundingClientRect();
+    const c = curve(a, b, k);
+    const s = scatterPortrait({ canvas, target: e.currentTarget, control: { x: base.left + c.cx, y: base.top + c.cy } });
+    run.current = s;
+    s.ready.then(() => { if (run.current === s) router.push(n.href); });
   };
 
   const on = (id) => ({ onMouseEnter: () => setActive(id), onMouseLeave: () => setActive(null), onFocus: () => setActive(id), onBlur: () => setActive(null) });
@@ -92,10 +133,11 @@ export default function Constellation({ nodes, edges, center = null, centerLabel
         )}
         {nodes.map((n, i) => {
           const state = active === n.id ? ' is-active' : linked.has(n.id) ? ' is-linked' : active ? ' is-dim' : '';
-          return (
+          const box = (
             <Link
               key={n.id} href={n.href} ref={(el) => { refs.current[n.id] = el; }}
               className={`node${state}`} style={{ gridArea: n.area, '--i': i }}
+              {...(fly ? { transitionTypes: FLY_IN, onClick: aimFly } : scatter ? { onClick: onScatter(n, i) } : {})}
               {...on(n.id)}
             >
               {n.kicker && <span className="node-kicker">{n.kicker}</span>}
@@ -105,6 +147,7 @@ export default function Constellation({ nodes, edges, center = null, centerLabel
               <span className="node-go" aria-hidden="true">→</span>
             </Link>
           );
+          return fly ? <ViewTransition key={n.id} name={boxName(n.href)} share="fly" default="none">{box}</ViewTransition> : box;
         })}
       </div>
     </div>

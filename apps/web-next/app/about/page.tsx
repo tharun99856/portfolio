@@ -3,6 +3,7 @@ import { ABOUT, EDUCATION, SKILL_GROUPS } from '@/lib/content'
 import { DOMAINS } from '@/lib/portfolio-data'
 import DitherImage from '@/components/crt/DitherImage'
 import { Bezel, Crumbs, StepNav, Tags, href } from '@/components/crt/Parts'
+import Wire from '@/components/crt/Wire'
 
 export const metadata: Metadata = {
   title: 'About | Tharun Rathod',
@@ -17,7 +18,7 @@ export default function About() {
     <main id="main" className="page">
       <header className="wrap page-head">
         <Crumbs trail={[{ label: 'Map', href: '/' }, { label: 'About' }]} />
-        <h1 className="emboss page-title" data-reveal>About</h1>
+        <h1 className="emboss page-title" data-reveal><Wire lens>About</Wire></h1>
       </header>
 
       <section className="wrap about">
@@ -34,14 +35,14 @@ export default function About() {
       </section>
 
       <section className="wrap sub-sec" aria-labelledby="edu-h">
-        <h2 id="edu-h" className="emboss-sm" data-reveal>Education</h2>
+        <h2 id="edu-h" className="emboss-sm" data-reveal><Wire lens>Education</Wire></h2>
         <div className="edu">
           {EDUCATION.map((e, i) => (
             <article key={e.title} className="glass" data-reveal style={delay(i * 120)}>
               <img src={href(e.image)} alt="" loading="lazy" decoding="async" />
               <div>
                 <p className="label-vt">{e.period}</p>
-                <h3 className="emboss-sm">{e.title}</h3>
+                <h3 className="emboss-sm"><Wire lens>{e.title}</Wire></h3>
                 <p className="school">{e.school}</p>
                 <p>{e.description}</p>
               </div>
@@ -51,7 +52,7 @@ export default function About() {
       </section>
 
       <section className="wrap sub-sec" aria-labelledby="skills-h">
-        <h2 id="skills-h" className="emboss-sm" data-reveal>Skills</h2>
+        <h2 id="skills-h" className="emboss-sm" data-reveal><Wire lens>Skills</Wire></h2>
         <dl className="skills">
           {SKILL_GROUPS.map((g) => <div key={g.label} data-reveal><dt>{g.label}</dt><dd>{g.items.join(' · ')}</dd></div>)}
         </dl>

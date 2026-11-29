@@ -104,22 +104,31 @@ ul, ol { padding: 0; list-style: none; }
 .wt-solid { display: block; transition: opacity 0.45s ease; }
 .wt-wire {
   position: absolute; inset: 0; pointer-events: none; user-select: none;
-  color: transparent; text-shadow: none;
-  -webkit-text-stroke: 1.2px var(--cyan);
-  background-image: linear-gradient(var(--cyan-a) 1px, transparent 1px), linear-gradient(90deg, var(--cyan-a) 1px, transparent 1px);
-  background-size: 7px 7px;
-  -webkit-background-clip: text; background-clip: text;
   filter: drop-shadow(0 0 3px rgba(99, 231, 255, 0.55));
   clip-path: inset(0 100% 0 0);
   transition: clip-path 0.6s cubic-bezier(.65, 0, .35, 1);
 }
-.wt-wire::after {
-  content: attr(data-text); position: absolute; inset: 0; transform: translate(0.06em, 0.08em);
-  -webkit-text-stroke: 1px rgba(99, 231, 255, 0.4); color: transparent; background: none;
+/* the wire faces are drawn from data-text, so the words are in the DOM once */
+.wt-wire::before, .wt-wire::after { content: attr(data-text); position: absolute; inset: 0; color: transparent; text-shadow: none; }
+.wt-wire::before {
+  -webkit-text-stroke: 1.2px var(--cyan);
+  background-image: linear-gradient(var(--cyan-a) 1px, transparent 1px), linear-gradient(90deg, var(--cyan-a) 1px, transparent 1px);
+  background-size: max(7px, 0.055em) max(7px, 0.055em);
+  -webkit-background-clip: text; background-clip: text;
 }
+.wt-wire::after { transform: translate(0.06em, 0.08em); -webkit-text-stroke: 1px rgba(99, 231, 255, 0.4); }
 .node.is-active .wt-wire, .node.is-linked .wt-wire { clip-path: inset(0 0 0 0); }
 .node.is-active .wt-solid, .node.is-linked .wt-solid { opacity: 0; }
 .node.is-linked .wt-wire { transition-delay: 0.12s; }
+
+/* liquid lens: <LiquidLens/> writes --lens-show / --lens-hide (six soft circles)
+   onto headings the blob touches. The wire shows inside the union of circles;
+   the solid layer keeps everything outside it (intersection of the inverses).
+   The solid layer is padded out so its mask box also covers the emboss shadow. */
+.wt.is-lens { --lens-pad: max(0.3em, 40px); display: flow-root; } /* flow-root keeps the solid layer's negative margin from collapsing out of .wt */
+.wt.is-lens .wt-solid { padding: var(--lens-pad); margin: calc(-1 * var(--lens-pad)); }
+.lens-on .wt.is-lens .wt-wire { clip-path: none; transition: none; -webkit-mask-image: var(--lens-show, linear-gradient(transparent, transparent)); mask-image: var(--lens-show, linear-gradient(transparent, transparent)); }
+.lens-on .wt.is-lens .wt-solid { -webkit-mask-image: var(--lens-hide, none); mask-image: var(--lens-hide, none); -webkit-mask-composite: source-in; mask-composite: intersect; }
 
 /* ------------------------------------------------------ hardware */
 .key {
@@ -168,8 +177,8 @@ ul, ol { padding: 0; list-style: none; }
     repeating-linear-gradient(to bottom, rgba(0, 0, 0, 0.3) 0 1px, transparent 1px 3px);
   box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.9);
 }
-.tube video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; filter: saturate(0.85) contrast(1.08); }
-.tube img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; filter: saturate(0.85) contrast(1.05); }
+.tube video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; --pic: saturate(0.85) contrast(1.08); filter: var(--pic); }
+.tube img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; --pic: saturate(0.85) contrast(1.05); filter: var(--pic); }
 .tube-static {
   position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 0.4s;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.75 0 0 0 0 0.45 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
@@ -181,7 +190,32 @@ ul, ol { padding: 0; list-style: none; }
 .dither img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 .dither canvas { position: relative; z-index: 1; width: 100%; height: 100%; object-fit: cover; image-rendering: pixelated; image-rendering: crisp-edges; opacity: 0; transition: opacity 0.6s; }
 .dither canvas.is-ready { opacity: 1; }
+
+/* tube switch-off: as a screen slides under the top bar its picture squashes
+   into a bright line, then a dot, like an old TV turning off; it comes back on
+   when you scroll up. The timeline lives on the screen, the motion on the picture. */
+.dither canvas, .dither img { --pic: brightness(1); }
+@keyframes tube-off {
+  0% { transform: none; filter: var(--pic) brightness(1); }
+  60% { transform: scale(1, 0.012); filter: var(--pic) brightness(5); }
+  85% { transform: scale(0.035, 0.012); filter: var(--pic) brightness(7); }
+  100% { transform: scale(0, 0); filter: var(--pic) brightness(7); }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .monitor .tube, .dither { view-timeline: --tube block; view-timeline-inset: var(--osd-h) 0; }
+    .monitor .tube > video, .monitor .tube > img, .monitor .tube > .tube-static, .dither > canvas, .dither > img {
+      animation: tube-off linear both; animation-timeline: --tube; animation-range: exit 0% exit 45%;
+    }
+    .monitor .tube > .tube-static { animation: tube-off linear both, staticmove 0.25s steps(4) infinite; animation-timeline: --tube, auto; animation-range: exit 0% exit 45%, normal; }
+  }
+}
 .dither { cursor: crosshair; }
+
+/* phosphor scatter (home map): the portrait's pixels fly down a cable into a box */
+.phosphor-layer { position: fixed; z-index: 75; pointer-events: none; image-rendering: pixelated; image-rendering: crisp-edges; filter: drop-shadow(0 0 3px rgba(99, 231, 255, 0.45)); }
+.dither.is-scattered canvas, .dither.is-scattered img { visibility: hidden; }
+.node.is-charging { border-color: var(--cyan); transition-delay: 0.38s; box-shadow: inset 0 0 50px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(99, 231, 255, 0.55), 0 0 60px rgba(99, 231, 255, 0.4), 0 18px 40px rgba(0, 0, 0, 0.5); }
 
 .glass { background: var(--glass); border: 1px solid var(--line); border-radius: 16px; box-shadow: inset 0 0 70px rgba(0, 0, 0, 0.75), 0 24px 60px rgba(0, 0, 0, 0.45); backdrop-filter: blur(3px); -webkit-backdrop-filter: blur(3px); }
 
@@ -224,6 +258,28 @@ ul, ol { padding: 0; list-style: none; }
   animation: chanstatic 0.5s steps(5) both;
 }
 @keyframes chanstatic { 0% { opacity: 0.85; background-position: 0 0; } 40% { opacity: 0.5; background-position: 60px -30px; } 100% { opacity: 0; background-position: -40px 50px; } }
+
+/* fly into a box (view transitions). A division box and its item page share a
+   name: the box grows into the page, and the page shrinks back into the box.
+   The page you leave swells past you (fly-past) or settles back (fly-return).
+   The top bar and scanlines are lifted out so only the content moves under them. */
+::view-transition { pointer-events: none; }
+.osd { view-transition-name: osd; }
+.crt-overlay { view-transition-name: crt-overlay; }
+::view-transition-group(osd), ::view-transition-group(crt-overlay), ::view-transition-new(osd), ::view-transition-new(crt-overlay) { animation: none; }
+::view-transition-old(osd), ::view-transition-old(crt-overlay) { display: none; }
+
+::view-transition-group(.fly) { animation-duration: 0.5s; animation-timing-function: cubic-bezier(.7, 0, .2, 1); }
+::view-transition-image-pair(.fly) { animation: fly-flash 0.5s ease both; }
+::view-transition-old(.fly) { animation: fly-fade 0.22s ease-in both reverse; }
+::view-transition-new(.fly) { animation: fly-fade 0.34s ease-out 0.14s both; }
+@keyframes fly-flash { 40% { filter: brightness(1.7) blur(1.5px); } }
+@keyframes fly-fade { from { opacity: 0; } }
+
+::view-transition-old(.fly-past) { animation: fly-past 0.45s cubic-bezier(.5, 0, .75, 0) both; transform-origin: var(--fly-origin, 50% 30%); }
+::view-transition-new(.fly-return) { animation: fly-return 0.5s cubic-bezier(.2, .8, .2, 1) both; transform-origin: var(--fly-origin, 50% 30%); }
+@keyframes fly-past { to { opacity: 0; transform: scale(1.16); filter: blur(5px) brightness(1.5); } }
+@keyframes fly-return { from { opacity: 0; transform: scale(1.12); filter: blur(5px) brightness(1.5); } }
 
 /* slow reveals (only hidden once JS is running) */
 .js [data-reveal] { opacity: 0; transform: translateY(34px); filter: blur(5px); transition: opacity 1.2s cubic-bezier(.16, 1, .3, 1), transform 1.4s cubic-bezier(.16, 1, .3, 1), filter 1.2s ease; transition-delay: var(--d, 0ms); }
@@ -431,5 +487,6 @@ main { position: relative; z-index: 1; padding-top: calc(var(--osd-h) + clamp(28
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   .js [data-reveal] { opacity: 1; transform: none; filter: none; }
+  ::view-transition-group(*), ::view-transition-image-pair(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 .cst-hub .node { align-self: center; }

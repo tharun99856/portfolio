@@ -1,9 +1,12 @@
+import { ViewTransition } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
 import { ITEMS, division, item as getItem, itemsIn, relatedTo } from '@/lib/records'
 import { PERSON_ID, canonical } from '@/lib/site'
 import Constellation from '@/components/crt/Constellation'
 import { Crumbs, Keys, Media, StepNav, Tags } from '@/components/crt/Parts'
+import Wire from '@/components/crt/Wire'
+import { boxName, FLY_OUT } from '@/components/crt/fly'
 
 export function generateStaticParams() {
   return ITEMS.map((it) => ({ division: it.division, item: it.slug }))
@@ -59,11 +62,13 @@ export default async function ItemPage({ params }: Params) {
   const related = relatedTo(it)
 
   return (
+    // Shares its name with this item's box on the division page: the box grows into this page.
+    <ViewTransition name={boxName(it.href)} share="fly" default="none">
     <main id="main" className="page">
       <header className="wrap page-head">
-        <Crumbs trail={[{ label: 'Map', href: '/' }, { label: d.name, href: `/${d.slug}` }, { label: it.kind === 'role' ? it.company : it.title.split(':')[0].split(' - ')[0] }]} />
+        <Crumbs trail={[{ label: 'Map', href: '/' }, { label: d.name, href: `/${d.slug}`, types: FLY_OUT }, { label: it.kind === 'role' ? it.company : it.title.split(':')[0].split(' - ')[0] }]} />
         {it.kind === 'role' && <p className="label-vt" data-reveal>{it.period}</p>}
-        <h1 className="emboss page-title is-item" data-reveal>{it.title}</h1>
+        <h1 className="emboss page-title is-item" data-reveal><Wire lens>{it.title}</Wire></h1>
         <p className="page-intro" data-reveal style={delay(120)}>{it.kind === 'role' ? it.company : it.kind === 'paper' ? it.meta : it.sub}</p>
       </header>
 
@@ -81,19 +86,19 @@ export default async function ItemPage({ params }: Params) {
               )}
               {it.insight && (
                 <section className="panel-note glass" data-reveal>
-                  <h2 className="emboss-sm">Engineering note</h2>
+                  <h2 className="emboss-sm"><Wire lens>Engineering note</Wire></h2>
                   <p>{it.insight}</p>
                 </section>
               )}
               {it.highlights.length > 0 && (
                 <section className="panel-note glass" data-reveal>
-                  <h2 className="emboss-sm">Details</h2>
+                  <h2 className="emboss-sm"><Wire lens>Details</Wire></h2>
                   <ul className="bullets">{it.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
                 </section>
               )}
               {it.rows && (
                 <section className="panel-note glass" data-reveal>
-                  <h2 className="emboss-sm">The teardown</h2>
+                  <h2 className="emboss-sm"><Wire lens>The teardown</Wire></h2>
                   <table className="battle"><tbody>{it.rows.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td></tr>)}</tbody></table>
                   {it.closing && <p style={{ marginTop: 14 }}>{it.closing}</p>}
                 </section>
@@ -122,7 +127,7 @@ export default async function ItemPage({ params }: Params) {
 
       {related.length > 0 && (
         <section className="wrap related" aria-labelledby="rel-h">
-          <h2 id="rel-h" className="emboss-sm" data-reveal>More in {d.name}</h2>
+          <h2 id="rel-h" className="emboss-sm" data-reveal><Wire lens>{`More in ${d.name}`}</Wire></h2>
           <p className="hint" data-reveal>Linked by shared tools and skill areas. Hover a box to see what they share.</p>
           <div data-reveal style={delay(140)}>
             <Constellation
@@ -142,10 +147,11 @@ export default async function ItemPage({ params }: Params) {
 
       <div className="wrap">
         <StepNav
-          prev={prev ? { href: prev.href, title: prev.kind === 'role' ? prev.company : prev.title.split(':')[0].split(' - ')[0] } : { href: `/${d.slug}`, title: `All ${d.name}` }}
-          next={next ? { href: next.href, title: next.kind === 'role' ? next.company : next.title.split(':')[0].split(' - ')[0] } : { href: `/${d.slug}`, title: `All ${d.name}` }}
+          prev={prev ? { href: prev.href, title: prev.kind === 'role' ? prev.company : prev.title.split(':')[0].split(' - ')[0] } : { href: `/${d.slug}`, title: `All ${d.name}`, types: FLY_OUT }}
+          next={next ? { href: next.href, title: next.kind === 'role' ? next.company : next.title.split(':')[0].split(' - ')[0] } : { href: `/${d.slug}`, title: `All ${d.name}`, types: FLY_OUT }}
         />
       </div>
     </main>
+    </ViewTransition>
   )
 }

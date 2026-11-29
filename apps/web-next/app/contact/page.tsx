@@ -3,6 +3,7 @@ import { CONTACT, NAV_CONTACT_LINKS } from '@/lib/content'
 import { LINKS, RESUMES } from '@/lib/portfolio-data'
 import AskKey from '@/components/crt/AskKey'
 import { Crumbs, StepNav } from '@/components/crt/Parts'
+import Wire from '@/components/crt/Wire'
 
 export const metadata: Metadata = {
   title: 'Contact | Tharun Rathod',
@@ -18,7 +19,7 @@ export default function Contact() {
     <main id="main" className="page">
       <header className="wrap page-head">
         <Crumbs trail={[{ label: 'Map', href: '/' }, { label: 'Contact' }]} />
-        <h1 className="emboss page-title contact-big" data-reveal>{CONTACT.heading}</h1>
+        <h1 className="emboss page-title contact-big" data-reveal><Wire lens>{CONTACT.heading}</Wire></h1>
         <p className="page-intro" data-reveal style={delay(120)}>{CONTACT.lead}</p>
         <p className="page-intro dim" data-reveal style={delay(180)}>{CONTACT.body}</p>
       </header>
@@ -26,7 +27,7 @@ export default function Contact() {
       <section className="wrap">
         <a className="email" href={`mailto:${CONTACT.email}`} data-reveal>{CONTACT.email}</a>
 
-        <h2 className="emboss-sm sub-title" data-reveal>{CONTACT.resumeHeading}</h2>
+        <h2 className="emboss-sm sub-title" data-reveal><Wire lens>{CONTACT.resumeHeading}</Wire></h2>
         <div className="resumes">
           {RESUMES.map((r, i) => (
             <a key={r.href} className="key" href={r.href} target="_blank" rel="noopener noreferrer" data-reveal style={delay(i * 100)}>
@@ -35,7 +36,7 @@ export default function Contact() {
           ))}
         </div>
 
-        <h2 className="emboss-sm sub-title" data-reveal>{CONTACT.directLabel}</h2>
+        <h2 className="emboss-sm sub-title" data-reveal><Wire lens>{CONTACT.directLabel}</Wire></h2>
         <div className="links" data-reveal>
           {social.map((s) => <a key={s.href} className="key" href={s.href} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>)}
           <a className="key" href={LINKS.zenodo} target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
