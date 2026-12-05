@@ -10,13 +10,18 @@ export const metadata: Metadata = {
   description: 'Get in touch with Tharun Rathod for full-time roles, internships, freelance projects, AI research collaborations, or product development opportunities. Available for software engineering, AI/ML, and product management positions.',
   keywords: [
     'Contact Tharun Rathod',
+    'Contact Tarun Rathod',
     'Tharun Rathod email',
+    'Tarun Rathod email',
     'Hire Tharun Rathod',
+    'Hire Tarun Rathod',
     'Tharun Rathod available',
+    'Tarun Rathod available',
     'Product Engineer hire',
     'AI Researcher contact',
     'Full Stack Developer hire',
-    'Tharun Rathod opportunities'
+    'Tharun Rathod opportunities',
+    'Tarun Rathod opportunities'
   ],
   openGraph: {
     title: 'Contact Tharun Rathod | Product Engineer & AI Researcher',

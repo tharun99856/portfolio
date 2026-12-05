@@ -10,14 +10,21 @@ export const metadata: Metadata = {
   description: 'Solo founder building products from 0→1. Ships production systems end-to-end - product vision, technical architecture, user acquisition. Built Edcore (220+ users), published 5 research papers, and shipped 10+ production systems.',
   keywords: [
     'Tharun Rathod about',
+    'Tarun Rathod about',
     'Tharun Rathod bio',
+    'Tarun Rathod bio',
     'Tharun Rathod IIT Roorkee',
+    'Tarun Rathod IIT Roorkee',
     'Tharun Rathod education',
+    'Tarun Rathod education',
     'Tharun Rathod skills',
+    'Tarun Rathod skills',
     'Product Engineer India',
     'AI Researcher IIT Roorkee',
     'Full Stack Developer',
-    'Edcore founder'
+    'Edcore founder',
+    'Tharun R',
+    'Tarun R'
   ],
   openGraph: {
     title: 'About Tharun Rathod | Product Engineer & AI Researcher',
