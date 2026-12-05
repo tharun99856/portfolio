@@ -6,8 +6,23 @@ import { Crumbs, StepNav } from '@/components/crt/Parts'
 import Wire from '@/components/crt/Wire'
 
 export const metadata: Metadata = {
-  title: 'Contact | Tharun Rathod',
-  description: CONTACT.lead,
+  title: 'Contact Tharun Rathod | Product Engineer & AI Researcher',
+  description: 'Get in touch with Tharun Rathod for full-time roles, internships, freelance projects, AI research collaborations, or product development opportunities. Available for software engineering, AI/ML, and product management positions.',
+  keywords: [
+    'Contact Tharun Rathod',
+    'Tharun Rathod email',
+    'Hire Tharun Rathod',
+    'Tharun Rathod available',
+    'Product Engineer hire',
+    'AI Researcher contact',
+    'Full Stack Developer hire',
+    'Tharun Rathod opportunities'
+  ],
+  openGraph: {
+    title: 'Contact Tharun Rathod | Product Engineer & AI Researcher',
+    description: CONTACT.lead,
+    url: '/contact',
+  },
   alternates: { canonical: '/contact' }
 }
 

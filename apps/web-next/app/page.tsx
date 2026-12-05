@@ -8,7 +8,16 @@ import DitherImage from '@/components/crt/DitherImage'
 import AskKey from '@/components/crt/AskKey'
 import Wire from '@/components/crt/Wire'
 
-export const metadata: Metadata = { alternates: { canonical: '/' } }
+export const metadata: Metadata = { 
+  alternates: { canonical: '/' },
+  openGraph: {
+    type: 'profile',
+    url: '/',
+    title: 'Tharun Rathod: Product Engineer & AI Researcher at IIT Roorkee',
+    description: 'Founder of Edcore (220+ users). Published 5 AI research papers. Built 10+ production systems. Expert in Next.js, React, Python, AI/ML, and full-stack development.',
+    images: ['/tharun-rathod-og.jpg']
+  }
+}
 
 const AREAS = ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h']
 const clip = (s: string, n = 96) => (s.length > n ? `${s.slice(0, n - 1).trimEnd()}…` : s)

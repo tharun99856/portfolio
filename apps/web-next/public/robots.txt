@@ -1,0 +1,10 @@
+# Allow all search engines to crawl
+User-agent: *
+Allow: /
+
+# Sitemap location
+Sitemap: https://portfolio-tharun-gray.vercel.app/sitemap.xml
+
+# Optional: Block specific paths if needed
+# Disallow: /admin/
+# Disallow: /api/

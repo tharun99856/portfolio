@@ -6,8 +6,25 @@ import { Bezel, Crumbs, StepNav, Tags, href } from '@/components/crt/Parts'
 import Wire from '@/components/crt/Wire'
 
 export const metadata: Metadata = {
-  title: 'About | Tharun Rathod',
-  description: ABOUT.lead,
+  title: 'About Tharun Rathod | Product Engineer & AI Researcher at IIT Roorkee',
+  description: 'Solo founder building products from 0→1. Ships production systems end-to-end - product vision, technical architecture, user acquisition. Built Edcore (220+ users), published 5 research papers, and shipped 10+ production systems.',
+  keywords: [
+    'Tharun Rathod about',
+    'Tharun Rathod bio',
+    'Tharun Rathod IIT Roorkee',
+    'Tharun Rathod education',
+    'Tharun Rathod skills',
+    'Product Engineer India',
+    'AI Researcher IIT Roorkee',
+    'Full Stack Developer',
+    'Edcore founder'
+  ],
+  openGraph: {
+    title: 'About Tharun Rathod | Product Engineer & AI Researcher',
+    description: ABOUT.lead,
+    url: '/about',
+    images: ['/tharun-rathod-portrait.jpeg']
+  },
   alternates: { canonical: '/about' }
 }
 

@@ -266,7 +266,7 @@ export const RESEARCH = [{
 export const EXPERIENCE = [{
   role: 'Founder and Product Engineer',
   company: 'Edcore',
-  period: 'Jan 2025 - Present',
+  period: 'Jun 2025 - Present',
   description: 'Built and launched an education platform helping Indian students discover colleges, exams, mentors, and career pathways. Grew the platform to 220+ users and generated 2.7K+ impressions through organic distribution and experimentation. Took Edcore from problem discovery → UX → full-stack development → deployment → user acquisition.',
   tags: ['Next.js', 'PostgreSQL', 'NextAuth', 'Product Ownership', 'User Acquisition']
 }, {
