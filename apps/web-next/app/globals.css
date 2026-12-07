@@ -490,3 +490,375 @@ main { position: relative; z-index: 1; padding-top: calc(var(--osd-h) + clamp(28
   ::view-transition-group(*), ::view-transition-image-pair(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
 .cst-hub .node { align-self: center; }
+
+/* ================================================================
+   ARTICLES SECTION STYLES
+   ================================================================ */
+
+/* Articles Grid Styles */
+.content-section {
+  margin-bottom: 4rem;
+}
+
+.section-title {
+  font-size: 1.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  color: var(--text);
+}
+
+.section-intro {
+  color: var(--text-3);
+  margin-bottom: 2rem;
+  line-height: 1.6;
+}
+
+.articles-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 2rem;
+  margin-bottom: 3rem;
+}
+
+.article-card {
+  background: rgba(255, 179, 71, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.5rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.article-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 16px rgba(0, 0, 0, 0.5);
+  border-color: var(--cyan-a);
+}
+
+.article-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 0.875rem;
+  color: var(--text-3);
+  margin-bottom: 1rem;
+}
+
+.article-meta time {
+  font-weight: 500;
+}
+
+.related-badge {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  background: var(--phos);
+  color: var(--putty-ink);
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.related-badge a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.article-title {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin-bottom: 0.75rem;
+  line-height: 1.4;
+}
+
+.article-title a {
+  text-decoration: none;
+  color: var(--text);
+  transition: color 0.2s ease;
+}
+
+.article-title a:hover {
+  color: var(--phos);
+}
+
+.article-excerpt {
+  color: var(--text-2);
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.article-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.tag {
+  font-size: 0.75rem;
+  padding: 0.25rem 0.625rem;
+  background: rgba(255, 179, 71, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  color: var(--text-3);
+  font-weight: 500;
+}
+
+.article-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.btn-primary,
+.btn-secondary {
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+  display: inline-block;
+}
+
+.btn-primary {
+  background: var(--phos);
+  color: var(--putty-ink);
+  border: none;
+}
+
+.btn-primary:hover {
+  background: var(--phos-hi);
+  transform: translateY(-1px);
+}
+
+.btn-secondary {
+  background: transparent;
+  color: var(--text);
+  border: 1px solid var(--line);
+}
+
+.btn-secondary:hover {
+  background: rgba(255, 179, 71, 0.08);
+  border-color: var(--cyan-a);
+}
+
+/* Article Detail Page */
+.page-article {
+  padding: 2rem 0;
+}
+
+.breadcrumb {
+  font-size: 0.875rem;
+  color: var(--text-3);
+  margin-bottom: 2rem;
+}
+
+.breadcrumb a {
+  color: var(--text-3);
+  text-decoration: none;
+  transition: color 0.2s ease;
+}
+
+.breadcrumb a:hover {
+  color: var(--phos);
+}
+
+.article-header {
+  margin-bottom: 3rem;
+}
+
+.article-description {
+  font-size: 1.125rem;
+  color: var(--text-2);
+  line-height: 1.7;
+  margin-bottom: 1.5rem;
+}
+
+.article-content {
+  max-width: 720px;
+}
+
+.content-block {
+  margin-bottom: 2rem;
+}
+
+.content-block h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.content-block p {
+  line-height: 1.7;
+  color: var(--text-2);
+  margin-bottom: 1rem;
+}
+
+.related-work-callout {
+  background: rgba(99, 231, 255, 0.05);
+  border-left: 3px solid var(--cyan);
+  padding: 1.5rem;
+  margin: 2rem 0;
+  border-radius: 4px;
+}
+
+.related-work-callout h3 {
+  font-size: 1rem;
+  margin-bottom: 0.5rem;
+  color: var(--cyan);
+}
+
+.related-work-callout a {
+  color: var(--cyan);
+  text-decoration: underline;
+}
+
+.content-actions {
+  display: flex;
+  gap: 1rem;
+  margin: 2rem 0;
+  flex-wrap: wrap;
+}
+
+.btn-large {
+  padding: 0.75rem 1.5rem;
+  font-size: 1rem;
+}
+
+.share-section {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.share-section h3 {
+  font-size: 1.125rem;
+  margin-bottom: 1rem;
+}
+
+.share-buttons {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.share-btn {
+  padding: 0.625rem 1.25rem;
+  background: rgba(255, 179, 71, 0.08);
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 0.875rem;
+  font-weight: 600;
+  transition: all 0.2s ease;
+}
+
+.share-btn:hover {
+  background: rgba(255, 179, 71, 0.15);
+  border-color: var(--cyan-a);
+}
+
+.more-articles {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--line);
+}
+
+.more-articles h2 {
+  font-size: 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.related-links {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.related-link {
+  color: var(--text);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.related-link:hover {
+  color: var(--phos);
+}
+
+.cta-section {
+  margin-top: 4rem;
+  padding: 2rem;
+  background: rgba(255, 179, 71, 0.03);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  text-align: center;
+}
+
+.cta-section h2 {
+  font-size: 1.5rem;
+  margin-bottom: 1rem;
+}
+
+.cta-section p {
+  color: var(--text-2);
+  line-height: 1.7;
+}
+
+.cta-section a {
+  color: var(--cyan);
+  text-decoration: underline;
+}
+
+/* Page simple layout */
+.page-simple {
+  min-height: 100vh;
+  padding: 2rem 0;
+}
+
+.page-header {
+  margin-bottom: 3rem;
+}
+
+.page-header .kicker {
+  font-size: 0.875rem;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  color: var(--cyan);
+  margin-bottom: 0.5rem;
+}
+
+.page-header h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.page-header .lead {
+  font-size: 1.125rem;
+  color: var(--text-2);
+  line-height: 1.7;
+  max-width: 720px;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .articles-grid {
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+  }
+  
+  .article-actions,
+  .content-actions,
+  .share-buttons {
+    flex-direction: column;
+  }
+  
+  .btn-primary,
+  .btn-secondary,
+  .share-btn {
+    width: 100%;
+    text-align: center;
+  }
+  
+  .page-header h1 {
+    font-size: 2rem;
+  }
+}
