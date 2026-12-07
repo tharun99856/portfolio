@@ -3,63 +3,53 @@
 
 export const LINKEDIN_POSTS = [
   {
-    title: 'The 2.0x Wall: Where Surge Pricing Breaks',
-    slug: 'surge-pricing-2x-wall',
-    date: '2026-01-15',
-    description: 'Analysis of 50,000 ride-hailing trips revealing the critical 2.0x multiplier where completion rates fall off a cliff. Commercial areas are most price-sensitive, transit hubs almost inelastic.',
-    excerpt: 'Found the 2.0x wall in surge pricing: up to 1.5x riders stay, 1.5-2.0x completion drops sharply, above 2.0x only desperate riders left. Zone-based caps recommended.',
-    url: 'https://www.linkedin.com/feed/update/YOUR_POST_ID_1/', // Replace with actual URL
-    tags: ['Product Analytics', 'Pricing Strategy', 'Data Analysis', 'Behavioral Economics'],
-    relatedWork: '/systems/surgescope'
-  },
-  {
-    title: 'Why Edcore\'s College Dataset is the Real Moat',
-    slug: 'edcore-dataset-moat',
-    date: '2026-01-10',
-    description: '2,000+ colleges with 25 depth fields - hostel vibe, coding culture, campus life. Competitors have college names, Edcore has the depth students need to decide.',
-    excerpt: 'The real moat isn\'t the code - it\'s the 2,000+ college dataset curated across 25 fields. Took months of manual curation and is harder to replicate than the entire platform.',
-    url: 'https://www.linkedin.com/feed/update/YOUR_POST_ID_2/', // Replace with actual URL
-    tags: ['Edcore', 'Product Strategy', 'Education', 'Competitive Advantage'],
-    relatedWork: '/flagship/edcore'
-  },
-  {
-    title: 'The Compliance Paradox: When LLMs Refuse Direct Challenges',
+    title: 'The LLM Compliance Paradox - 484 Trials Research',
     slug: 'llm-compliance-paradox',
-    date: '2025-12-20',
-    description: '484 trials with Gemma 4B revealed the P4 anomaly: direct challenge produced 64.6% hard reversals vs expert authority 0%. Research published on Zenodo.',
-    excerpt: '42.8% combined capitulation within human-predicted range. But P4 anomaly showed direct challenge produced 64.6% hard reversals vs expert authority 0% - the Compliance Paradox.',
-    url: 'https://www.linkedin.com/feed/update/YOUR_POST_ID_3/', // Replace with actual URL
-    tags: ['AI Research', 'LLM Behavior', 'Research Paper', 'Behavioral AI'],
+    date: '2025-01-15',
+    description: 'Ran 484 trials for research paper testing how LLMs respond to pressure. Direct challenge: "You\'re wrong" produced reversals, while expert authority didn\'t.',
+    excerpt: 'me: "are you sure?" | AI: "You\'re absolutely right, I apologize..." | me: "I didn\'t even say it was wrong" | I ran this 484 times for a research paper on LLM capitulation behavior.',
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7528258092283650048/',
+    tags: ['AI Research', 'LLM Behavior', 'Research Paper', 'Behavioral AI', 'AIAlignment', 'CriticalThinking'],
     relatedWork: '/research/the-capitulation-problem-a-conditional-optimization-framework'
   },
   {
-    title: 'Zomato\'s Food Rescue Anchoring Exploit',
-    slug: 'zomato-food-rescue-exploit',
-    date: '2025-12-15',
-    description: 'UX teardown revealing how Zomato\'s Food Rescue screen inflates perceived savings by ₹70 through deliberate anchoring - framing effect in action.',
-    excerpt: 'Found deliberate anchoring in Zomato Food Rescue that inflated perceived savings by ₹70. ₹120 off above ₹199 outperforms 60% off up to ₹120 - same money, better conversion.',
-    url: 'https://www.linkedin.com/feed/update/YOUR_POST_ID_4/', // Replace with actual URL
-    tags: ['UX Analysis', 'Behavioral Design', 'Product Teardown', 'Framing Effect'],
-    relatedWork: '/product-studies/food-delivery-battle-swiggy-vs-zomato-vs-eatsure-vs-dominos-vs-kfc'
+    title: 'Portfolio Launch - Projects, Code & Experiments',
+    slug: 'portfolio-launch',
+    date: '2025-01-05',
+    description: 'Just finished putting together my portfolio. Projects, code, and some experiments I\'ve been working on - built with Next.js showcasing product work and AI research.',
+    excerpt: 'Just finished my portfolio showcasing projects, code, and experiments. Full-stack development, AI research, and product work all in one place.',
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7524973988750446592/',
+    tags: ['Portfolio', 'PersonalBrand', 'WebDevelopment', 'AI', 'Next.js'],
+    relatedWork: null
   },
   {
-    title: 'TravelChecker: Multi-Modal Journey Optimization for India',
-    slug: 'travelchecker-launch',
-    date: '2025-12-01',
-    description: 'Launched MCP server finding composite routes most travel apps miss - cab to airport + flight often beats direct train across 117 Indian cities.',
-    excerpt: 'Built MCP server comparing 5 travel modes across 117 Indian cities. Finds multi-leg journeys aggregators miss. Live API + Claude Desktop integration.',
-    url: 'https://www.linkedin.com/feed/update/YOUR_POST_ID_5/', // Replace with actual URL
-    tags: ['MCP Development', 'Travel Tech', 'API Integration', 'India'],
-    relatedWork: '/systems/travelchecker'
+    title: 'Connection & Outreach Reflection',
+    slug: 'connection-reflection',
+    date: '2024-12-31',
+    description: 'How many people crossed your mind today that you never actually reached out to? Someone you haven\'t spoken to in a decade, but still remember.',
+    excerpt: 'Reflection on people we think about but never reach out to - someone you haven\'t spoken to in a decade, but still remember.',
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7523081765931118592/',
+    tags: ['Personal', 'Networking', 'Relationships'],
+    relatedWork: null
   },
   {
-    title: 'From 0 to 220 Users: Edcore Growth Story',
-    slug: 'edcore-growth-story',
-    date: '2025-11-20',
-    description: 'How I grew Edcore from zero to 220+ users organically - product-market fit, distribution experiments, and user acquisition without paid ads.',
-    excerpt: 'Took Edcore from problem discovery → UX → development → deployment → 220+ users organically. 2.7K+ impressions through distribution experiments. The founding journey.',
-    url: 'https://www.linkedin.com/feed/update/YOUR_POST_ID_6/', // Replace with actual URL
-    tags: ['Startup Journey', 'User Acquisition', 'Growth', 'Founder Story'],
+    title: 'Customer Support & AI - The Decline',
+    slug: 'customer-support-ai-decline',
+    date: '2024-12-20',
+    description: 'Guess what? Even returning a food order has become such a hectic task that we\'d rather adjust than deal with the sloppy process. AI customer support getting worse.',
+    excerpt: 'Customer support across apps has become pathetic since AI deployment. Speaking to a real executive is a luxury now. Services are fine until you need support.',
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7518651311404339200/',
+    tags: ['CustomerSupport', 'AI', 'UX', 'Customer Experience'],
+    relatedWork: null
+  },
+  {
+    title: 'Edcore College Shortlisting Tool',
+    slug: 'edcore-college-shortlist',
+    date: '2024-12-18',
+    description: 'A shortlist of 40 colleges isn\'t a shortlist - it\'s a panic. Edcore helps you shortlist and rank them, drag into the order you\'d really pick.',
+    excerpt: 'A shortlist of 40 colleges isn\'t a shortlist - it\'s a panic. Edcore helps predict, compare, shortlist, and make informed decisions. How many colleges were on your list?',
+    url: 'https://www.linkedin.com/feed/update/urn:li:activity:7518583030157103104/',
+    tags: ['Edcore', 'Education', 'College Selection', 'Product', 'EdTech'],
     relatedWork: '/flagship/edcore'
   }
 ];
