@@ -28,14 +28,14 @@ export default function NotFound() {
           <Link href="/about" className="key">
             About
           </Link>
-          <Link href="/projects" className="key">
+          <Link href="/flagship" className="key">
             Projects
           </Link>
           <Link href="/research" className="key">
             Research
           </Link>
-          <Link href="/contact" className="key">
-            Contact
+          <Link href="/articles" className="key">
+            Articles
           </Link>
         </div>
       </div>

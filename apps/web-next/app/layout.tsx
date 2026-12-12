@@ -89,7 +89,7 @@ export const metadata: Metadata = {
     canonical: SITE_ORIGIN,
   },
   verification: {
-    google: 'google-site-verification-code-here',
+    google: 'googledb53e87a2582feca',
   },
 }
 
