@@ -4,7 +4,7 @@
 // linked when their tags fall into the same skill area.
 
 import { FLAGSHIP, STATS, LINKS, RESUMES } from './portfolio-data';
-import { AI_BUILDS, DEV_TOOLS, UX_WORK, RESEARCH, EXPERIENCE, EDUCATION, SECTION_INTROS, CONTACT, HERO } from './content';
+import { AI_BUILDS, DEV_TOOLS, UX_WORK, PITCHES, RESEARCH, EXPERIENCE, EDUCATION, SECTION_INTROS, CONTACT, HERO } from './content';
 
 const slugify = (s) => {
   const full = s.toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -20,8 +20,8 @@ export const AREAS = {
   'Data & ML': ['python', 'xgboost', 'shap', 'pandas', 'streamlit', 'statistical analysis', 'ml pipelines', 'numba jit', 'arc elasticity', 'excel', 'analytics', 'airflow', 'dag orchestration'],
   'Full-stack web': ['next.js', 'react', 'node.js', 'typescript', 'full-stack', 'mean stack', 'fastapi', 'api design', 'performance'],
   'Databases & auth': ['mongodb', 'postgresql', 'prisma', 'sqlite', 'nextauth'],
-  'Systems & compilers': ['compiler', 'c++', 'llvm', 'developer tools', 'github api', 'raspberry pi', 'react flow'],
-  'Product strategy': ['product strategy', 'consumer research', 'market analysis', 'business case', 'product teardown', 'retention strategy', 'metrics design', 'product ownership', 'user acquisition', 'startup', 'competitive analysis', 'stakeholder docs', 'stakeholder comms', 'client integration', 'fmcg'],
+  'Systems & compilers': ['compiler', 'c++', 'llvm', 'developer tools', 'github api', 'raspberry pi', 'react flow', 'reed-solomon', 'git', 'kiro', 'vitest'],
+  'Product strategy': ['product strategy', 'consumer research', 'market analysis', 'business case', 'product teardown', 'retention strategy', 'metrics design', 'product ownership', 'user acquisition', 'startup', 'competitive analysis', 'stakeholder docs', 'stakeholder comms', 'client integration', 'fmcg', 'marketing strategy', 'brand positioning', 'case competition', 'alcobev', 'regulatory research'],
   'UX & behaviour': ['ux', 'figma', 'behavioral design', 'behavioral economics', 'consumer apps', 'ux battle'],
   'Research methods': ['experimental design', 'academic writing', 'llm-as-judge', 'statistical analysis', 'linguistics', 'indo-european studies', 'llm evaluation']
 };
@@ -38,7 +38,7 @@ export const DIVISIONS = [
   { slug: 'flagship', ch: '01', name: 'Flagship builds', short: 'Flagship', unit: 'build', intro: SECTION_INTROS.projects },
   { slug: 'ai-ml', ch: '02', name: 'AI & ML', short: 'AI & ML', unit: 'project', intro: SECTION_INTROS.ai },
   { slug: 'systems', ch: '03', name: 'Systems & tools', short: 'Systems', unit: 'tool', intro: 'Enterprise systems, travel and planning tools, and pricing analytics.' },
-  { slug: 'product-studies', ch: '04', name: 'Product studies', short: 'Studies', unit: 'study', units: 'studies', intro: SECTION_INTROS.ux },
+  { slug: 'product-studies', ch: '04', name: 'Product studies & pitches', short: 'Studies', unit: 'case', intro: SECTION_INTROS.ux },
   { slug: 'research', ch: '05', name: 'Research papers', short: 'Research', unit: 'paper', intro: SECTION_INTROS.research },
   { slug: 'experience', ch: '06', name: 'Experience', short: 'Experience', unit: 'role', intro: 'Founder, researcher, forward deployed engineer and intern.' },
   { slug: 'about', ch: '07', name: 'About', short: 'About', unit: null, intro: HERO.subtitle },
@@ -56,7 +56,11 @@ const work = (p, div) => {
     sub: p.tagline || p.intro || arr(p.description)[0] || '',
     bullets: arr(p.description), insight: p.insight || null, highlights: arr(p.highlights),
     metrics: p.metrics || [], tags: p.tags || [], links: p.links || [], media: p.media || null,
-    rows: p.rows || null, closing: p.closing || null, apps: p.apps || null
+    rows: p.rows || null, closing: p.closing || null, apps: p.apps || null,
+    // extra screenshots, honest status notes, and pitch details
+    gallery: p.gallery || [], status: p.status || null,
+    period: p.period || null, outcome: p.outcome || null, credit: p.credit || null,
+    highlightsLabel: p.highlightsLabel || null
   };
 };
 
@@ -64,6 +68,7 @@ const ITEMS_RAW = [
   ...FLAGSHIP.map((p) => work(p, 'flagship')),
   ...AI_BUILDS.map((p) => work(p, 'ai-ml')),
   ...DEV_TOOLS.map((p) => work(p, 'systems')),
+  ...PITCHES.map((p) => work(p, 'product-studies')),
   ...UX_WORK.map((p) => work(p, 'product-studies')),
   ...RESEARCH.map((r) => {
     const slug = slugify(r.title.split(':')[0]);

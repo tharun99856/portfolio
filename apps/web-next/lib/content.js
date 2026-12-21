@@ -11,7 +11,8 @@ export const HERO = {
 
 export const ABOUT = {
   lead: 'Solo founder building products from 0→1. Ships production systems end-to-end - product vision, technical architecture, user acquisition, revenue. Edcore (220+ users, 4 live modules), Rune (optimizing compiler), SmartAsset (enterprise infrastructure), and 7+ shipped projects. Founder-engineer who writes code, talks to users, and owns P&L.',
-  body: 'My B.Tech is in Electrical Engineering, but the real work is building companies. I\'m a solo founder who ships production systems - from zero to live users - across education (Edcore, 220+ students), healthcare (PHC queue systems), developer tools (MCP servers, repo visualization), and enterprise infrastructure. Product strategy, full-stack execution, and go-to-market - all solo. The degree taught me circuits. The startups taught me everything else: customer discovery, unit economics, retention loops, and shipping fast under constraints.'
+  body: 'My B.Tech is in Electrical Engineering, but the real work is building companies. I\'m a solo founder who ships production systems - from zero to live users - across education (Edcore, 220+ students), healthcare (PHC queue systems), developer tools (MCP servers, repo visualization), and enterprise infrastructure. Product strategy, full-stack execution, and go-to-market - all solo. The degree taught me circuits. The startups taught me everything else: customer discovery, unit economics, retention loops, and shipping fast under constraints.',
+  pitching: 'Lately I have been taking ideas to the people who could back them: Edcore to investors at TiDES, and a packaged-toddy brand called KALLU to IndoBevs, the company behind Bro Code. IndoBevs said no, and I wrote down why.'
 };
 
 export const ENTITY_SUMMARY = 'Tharun Rathod (also spelled Tarun Rathod) is a product engineer and AI researcher studying Electrical Engineering at IIT Roorkee, class of 2027. He is the solo founder of Edcore, an education platform with 220+ users across exam prep, college selection and career guidance, and he publishes independent research on LLM behaviour and evaluation. He works between Roorkee and Hyderabad, India.';
@@ -39,10 +40,10 @@ export const NAV_CONTACT_LINKS = [
 ];
 
 export const SECTION_INTROS = {
-  projects: 'Four production-grade systems built solo - from education OS to optimizing compilers.',
+  projects: 'Five builds taken from idea to working software, solo: an education platform, a DNA storage experiment, a compiler, a campus assistant and a codebase map.',
   ai: 'AI/ML projects under real constraints - genuine AI where it earns its place.',
   tools: 'Tools built for developers.',
-  ux: 'Real apps analyzed - case studies, competitive battles, and product proposals. Every UX and business decision broken down.',
+  ux: 'Pitches I took to the people who could say yes (one said no, one placed third), plus real apps analyzed: case studies, competitive battles and product proposals.',
   research: 'Five papers spanning AI evaluation, behavioral AI, electrical engineering, and linguistics. Two sole-authored, two co-authored, one published open-access.'
 };
 
@@ -62,7 +63,7 @@ export const AI_BUILDS = [{
     { label: 'Live App', href: 'https://ihateapplying.vercel.app/' },
     { label: 'GitHub', href: 'https://github.com/tharun99856/ihateapplying' }
   ],
-  media: { type: 'image', src: '/projects/ihateapplying.jpg' }
+  media: { type: 'image', src: '/projects/ihateapplying.jpg', ratio: '1192 / 712' }
 }, {
   title: 'PHC Queue Management System',
   description: [
@@ -94,7 +95,8 @@ export const AI_BUILDS = [{
     { label: 'Live demo', href: 'https://niftyinvest.streamlit.app/' },
     { label: 'GitHub', href: 'https://github.com/tharun99856/-NIFTY-50-Investment' }
   ],
-  media: { type: 'video', src: '/projects/Nifty 50 recording.mp4' }
+  status: 'The live demo runs on Streamlit’s free tier and sleeps when idle. If it asks, wake it up; that takes about a minute.',
+  media: { type: 'video', src: '/projects/Nifty 50 recording.mp4', poster: '/projects/posters/nifty-50.jpg', ratio: '1916 / 866' }
 }];
 
 // DEV TOOLS PROJECTS
@@ -115,7 +117,7 @@ export const DEV_TOOLS = [{
   ],
   tags: ['Enterprise', 'Next.js 16', 'Prisma', 'PostgreSQL', 'TypeScript'],
   links: [{ label: 'GitHub', href: 'https://github.com/tharun99856/SmartAsset' }],
-  media: { type: 'video', src: '/projects/Smartasset recording .mp4' }
+  media: { type: 'video', src: '/projects/Smartasset recording .mp4', poster: '/projects/posters/smartasset.jpg', ratio: '1918 / 862' }
 }, {
   title: 'TravelChecker',
   tagline: 'Multi-modal travel comparison for India - MCP server + REST API + dashboard. Finds optimal composite routes like cab→airport→flight.',
@@ -133,10 +135,10 @@ export const DEV_TOOLS = [{
   ],
   tags: ['MCP', 'TypeScript', 'Google Maps API', 'Node.js', 'SQLite'],
   links: [
-    { label: 'Live API', href: 'https://travelchecker-resume.up.railway.app' },
     { label: 'GitHub', href: 'https://github.com/tharun99856/TravelChecker' }
   ],
-  media: { type: 'image', src: '/projects/travelchecker logo.png' }
+  status: 'The hosted demo API is offline. The code, Docker setup and deploy guide are on GitHub.',
+  media: { type: 'image', src: '/projects/travelchecker logo.png', ratio: '1693 / 929', fit: 'contain' }
 }, {
   title: 'Wayfound',
   tagline: 'AI-powered itinerary planner for Hyderabad. Tell it your group size, age, vibe and budget - it plans your whole outing with real venues, timings and cost breakdown.',
@@ -155,7 +157,7 @@ export const DEV_TOOLS = [{
   ],
   tags: ['AI', 'React', 'Groq AI', 'Google Places API', 'TypeScript'],
   links: [{ label: 'Live App', href: 'https://wayfound-five.vercel.app/' }],
-  media: { type: 'image', src: '/projects/wayfound.jpg' }
+  media: { type: 'image', src: '/projects/wayfound.jpg', ratio: '1917 / 862' }
 }, {
   title: 'SurgeScope',
   tagline: 'Surge pricing analytics using arc elasticity on 50,000 Mumbai/Bangalore/Delhi trip records. Found the 2.0x wall where completion falls off a cliff.',
@@ -233,6 +235,60 @@ export const UX_WORK = [{
   links: [{ label: 'View Study', href: 'https://drive.google.com/drive/folders/1da3VLKzLaIEUpDAqjzQhPDWsBowdPhYN' }]
 }];
 
+// PITCHES AND COMPETITIONS
+// Internal decks were marked not for public use: only the outline and the
+// figures already on the résumé appear here.
+export const PITCHES = [{
+  title: 'KALLU × IndoBevs',
+  tagline: 'I pitched a packaged-toddy brand to IndoBevs, the company behind Bro Code. They passed.',
+  period: 'November 2026',
+  outcome: 'Rejected',
+  highlightsLabel: 'What happened',
+  description: [
+    'The idea: KALLU, a consistent, safely packaged kallu (palm toddy) for legal-age adults. Toddy is drunk widely but sold fresh and unbranded, and the Kerala Toddy Board puts its shelf life at about three days.',
+    'The ask: a 90-day joint technical and commercial feasibility study for ₹6.4 lakh in three gated tranches, with IndoBevs paying vendors directly. Gate one was a written legal route to bottle; gate two was shelf life at day 60.',
+    'Why Karnataka first: the state’s 1972 toddy bottling rules give a route on paper, and IndoBevs already runs a plant there. Telangana was the fallback.',
+    'The case behind it: positioning against Bro Code and other ready-to-drink brands, a preservation plan for the lab, compliance, and unit economics around a ₹200 bottle of 330 ml (a hypothesis, not a quote).'
+  ],
+  highlights: [
+    'I pitched it to IndoBevs founder Sameer Mahandru and the company’s Chief of Staff.',
+    'They said no. The reasons they gave: the R&D team was committed to existing priorities, preservation research needs time, people and money, and other investments came first.',
+    'Every reason was about their time and money, so I rebuilt the ask as a research collaboration that needs neither. I coordinate outside scientists; IndoBevs gives a formal link and one point of contact, and approves and pays any lab cost directly.',
+    'A fermentation scientist (PhD, microbial biotechnology) agreed to share insights on toddy fermentation and shelf life, informally, and I have a list of about 30 researchers worldwide to approach next.'
+  ],
+  insight: 'Nothing has been made or tested. KALLU is a concept, and every figure in the pitch was an estimate or a target, marked that way in the deck.',
+  tags: ['Product Strategy', 'Business Case', 'Alcobev', 'Regulatory Research', 'Stakeholder Comms'],
+  links: []
+}, {
+  title: 'Bournvita: The Marketing Reset',
+  tagline: 'A marketing reset for Cadbury Bournvita after its sugar row. Third place at MarkHub24’s The Marketing Reset, among 8 finalist teams from 97 colleges.',
+  period: 'December 2026',
+  outcome: '3rd place',
+  credit: 'I built this deck with Shreya Jain of Great Lakes Institute of Management. She presented it, and the official result is in her name.',
+  description: [
+    'The diagnosis: parents stopped believing the pack after the sugar row, when Bournvita’s health claims were withdrawn.',
+    'The position: “You know exactly what is in your child’s glass.” A malt drink that tells you its sugar before you ask, with teaspoons on the front of the pack and a QR code to the recipe history and batch lab results.',
+    'The campaign: bring back the Bournvita Quiz Contest from 1972, with the quizmaster asking parents how many teaspoons of sugar go into a serving, plus a WhatsApp quiz for adults.',
+    'The money: test with ₹10 crore before spending the other ₹20 crore, so two-thirds stays locked until the pilot passes.'
+  ],
+  highlights: [
+    'The line on the deck: Pehle padho, phir pilao (read first, then pour).',
+    'The plan includes a pack test with 600 parents. The deck’s own survey had 57 responses and says plainly that it is not a random sample.',
+    'Organised by MarkHub24 with CCHRD, ARKA JAIN University. The grand finale ran online on 18 December 2026; IIM Lucknow won and Masters’ Union came second.'
+  ],
+  tags: ['Marketing Strategy', 'Brand Positioning', 'Consumer Research', 'FMCG', 'Case Competition'],
+  links: []
+}];
+
+export const CERTIFICATES = [{
+  title: 'Product-led Growth Program',
+  issuer: 'pmcurve',
+  date: 'December 2026',
+  description: 'A self-paced program for product managers. The certificate is signed by pmcurve’s co-founders, Deepak Singh and Priya Singh.',
+  image: '/certificates/pmcurve-product-led-growth.jpg',
+  href: '/certificates/pmcurve-product-led-growth.png'
+}];
+
 // RESEARCH PAPERS
 export const RESEARCH = [{
   title: 'The Capitulation Problem: A Conditional Optimization Framework',
@@ -267,7 +323,7 @@ export const EXPERIENCE = [{
   role: 'Founder and Product Engineer',
   company: 'Edcore',
   period: 'June 2025 - Present',
-  description: 'Built and launched an education platform helping Indian students discover colleges, exams, mentors, and career pathways. Grew the platform to 220+ users and generated 2.7K+ impressions through organic distribution and experimentation. Took Edcore from problem discovery → UX → full-stack development → deployment → user acquisition.',
+  description: 'Built and launched an education platform helping Indian students discover colleges, exams, mentors, and career pathways. Grew the platform to 220+ users through organic distribution and experimentation; in November 2026 it drew 150K+ Google search impressions and 300 clicks with ₹0 spent on ads. Built the investor deck and pitched Edcore at TiDES, IIT Roorkee’s incubator, and started B2B outreach to junior colleges in Telangana and Andhra Pradesh. Took Edcore from problem discovery → UX → full-stack development → deployment → user acquisition.',
   tags: ['Next.js', 'PostgreSQL', 'NextAuth', 'Product Ownership', 'User Acquisition']
 }, {
   role: 'Independent Researcher',

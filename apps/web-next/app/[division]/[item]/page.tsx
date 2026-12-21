@@ -4,7 +4,7 @@ import type { Metadata } from 'next'
 import { ITEMS, division, item as getItem, itemsIn, relatedTo } from '@/lib/records'
 import { PERSON_ID, canonical } from '@/lib/site'
 import Constellation from '@/components/crt/Constellation'
-import { Crumbs, Keys, Media, StepNav, Tags } from '@/components/crt/Parts'
+import { Crumbs, Gallery, Keys, Media, StepNav, Tags } from '@/components/crt/Parts'
 import Wire from '@/components/crt/Wire'
 import { boxName, FLY_OUT } from '@/components/crt/fly'
 
@@ -19,7 +19,8 @@ export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const { division: d, item: s } = await params
   const it = getItem(d, s)
   if (!it) return {}
-  const media = it.media?.type === 'image' ? { url: encodeURI(it.media.src) } : null
+  const still = it.media?.type === 'image' ? it.media.src : it.media?.poster
+  const media = still ? { url: encodeURI(still) } : null
   return {
     title: `${it.title} | Tharun Rathod`,
     description: it.sub,
@@ -61,13 +62,28 @@ export default async function ItemPage({ params }: Params) {
   const next = siblings[i + 1]
   const related = relatedTo(it)
 
+  // A build reads its engineering note first; a pitch or study tells what happened, then where it stands.
+  const story = it.division === 'product-studies'
+  const note = it.kind === 'work' && it.insight ? (
+    <section className="panel-note glass" data-reveal>
+      <h2 className="emboss-sm"><Wire lens>{story ? 'Where it stands' : 'Engineering note'}</Wire></h2>
+      <p>{it.insight}</p>
+    </section>
+  ) : null
+  const details = it.kind === 'work' && it.highlights.length > 0 ? (
+    <section className="panel-note glass" data-reveal>
+      <h2 className="emboss-sm"><Wire lens>{it.highlightsLabel || 'Details'}</Wire></h2>
+      <ul className="bullets">{it.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
+    </section>
+  ) : null
+
   return (
     // Shares its name with this item's box on the division page: the box grows into this page.
     <ViewTransition name={boxName(it.href)} share="fly" default="none">
     <main id="main" className="page">
       <header className="wrap page-head">
         <Crumbs trail={[{ label: 'Map', href: '/' }, { label: d.name, href: `/${d.slug}`, types: FLY_OUT }, { label: it.kind === 'role' ? it.company : it.title.split(':')[0].split(' - ')[0] }]} />
-        {it.kind === 'role' && <p className="label-vt" data-reveal>{it.period}</p>}
+        {it.period && <p className="label-vt" data-reveal>{it.kind === 'role' ? it.period : [it.period, it.outcome].filter(Boolean).join(' · ')}</p>}
         <h1 className="emboss page-title is-item" data-reveal><Wire lens>{it.title}</Wire></h1>
         <p className="page-intro" data-reveal style={delay(120)}>{it.kind === 'role' ? it.company : it.kind === 'paper' ? it.meta : it.sub}</p>
       </header>
@@ -78,24 +94,14 @@ export default async function ItemPage({ params }: Params) {
             {it.media && <div className="detail-media" data-reveal><Media media={it.media} title={it.title} /></div>}
             <div className="detail-body">
               {it.apps && <p className="label-vt" data-reveal>{it.apps}</p>}
+              {it.credit && <p className="finding" data-reveal><b>Credit</b>{it.credit}</p>}
               {it.bullets.filter((b) => b !== it.sub).length > 0 && (
                 <ul className="bullets" data-reveal>{it.bullets.filter((b) => b !== it.sub).map((b) => <li key={b}>{b}</li>)}</ul>
               )}
               {it.metrics.length > 0 && (
                 <dl className="metrics" data-reveal>{it.metrics.map((m) => <div key={m.label} className="lcd"><b>{m.value}</b><span>{m.label}</span></div>)}</dl>
               )}
-              {it.insight && (
-                <section className="panel-note glass" data-reveal>
-                  <h2 className="emboss-sm"><Wire lens>Engineering note</Wire></h2>
-                  <p>{it.insight}</p>
-                </section>
-              )}
-              {it.highlights.length > 0 && (
-                <section className="panel-note glass" data-reveal>
-                  <h2 className="emboss-sm"><Wire lens>Details</Wire></h2>
-                  <ul className="bullets">{it.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
-                </section>
-              )}
+              {story ? <>{details}{note}</> : <>{note}{details}</>}
               {it.rows && (
                 <section className="panel-note glass" data-reveal>
                   <h2 className="emboss-sm"><Wire lens>The teardown</Wire></h2>
@@ -103,10 +109,12 @@ export default async function ItemPage({ params }: Params) {
                   {it.closing && <p style={{ marginTop: 14 }}>{it.closing}</p>}
                 </section>
               )}
+              {it.status && <p className="finding" data-reveal><b>Status</b>{it.status}</p>}
               <div data-reveal><Tags items={it.tags} /><Keys links={it.links} /></div>
             </div>
           </div>
         )}
+        {it.kind === 'work' && <Gallery items={it.gallery} />}
 
         {it.kind === 'paper' && (
           <div className="detail-text">

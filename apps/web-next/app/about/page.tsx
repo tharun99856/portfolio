@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { ABOUT, EDUCATION, SKILL_GROUPS } from '@/lib/content'
+import { ABOUT, CERTIFICATES, EDUCATION, SKILL_GROUPS } from '@/lib/content'
 import { DOMAINS } from '@/lib/portfolio-data'
 import DitherImage from '@/components/crt/DitherImage'
 import { Bezel, Crumbs, StepNav, Tags, href } from '@/components/crt/Parts'
@@ -54,6 +54,7 @@ export default function About() {
         <div>
           <p className="about-lead" data-reveal>{ABOUT.lead}</p>
           <p className="about-body" data-reveal style={delay(120)}>{ABOUT.body}</p>
+          <p className="about-body" data-reveal style={delay(150)}>{ABOUT.pitching}</p>
           <div data-reveal style={delay(180)}><Tags items={DOMAINS} label="Domains" /></div>
         </div>
       </section>
@@ -69,6 +70,25 @@ export default function About() {
                 <h3 className="emboss-sm"><Wire lens>{e.title}</Wire></h3>
                 <p className="school">{e.school}</p>
                 <p>{e.description}</p>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="wrap sub-sec" id="certificates" aria-labelledby="cert-h">
+        <h2 id="cert-h" className="emboss-sm" data-reveal><Wire lens>Certificates</Wire></h2>
+        <div className="edu">
+          {CERTIFICATES.map((c, i) => (
+            <article key={c.title} className="glass cert" data-reveal style={delay(i * 120)}>
+              <a href={href(c.href)} target="_blank" rel="noopener noreferrer" aria-label={`${c.title} certificate from ${c.issuer}, full size`}>
+                <img src={href(c.image)} alt={`${c.title} certificate of completion from ${c.issuer}`} loading="lazy" decoding="async" />
+              </a>
+              <div>
+                <p className="label-vt">{c.date}</p>
+                <h3 className="emboss-sm"><Wire lens>{c.title}</Wire></h3>
+                <p className="school">{c.issuer}</p>
+                <p>{c.description}</p>
               </div>
             </article>
           ))}

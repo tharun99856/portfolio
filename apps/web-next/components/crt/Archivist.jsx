@@ -7,6 +7,7 @@ import { ARCHIVIST_EVENT } from './archivist-bus';
 const SUGGESTIONS = [
   'What is the Compliance Paradox?',
   'What did Tharun build at Edcore?',
+  'What did Tharun pitch to IndoBevs?',
   'Which results were simulated?',
   'What was the role at R.K. IntelliServe?',
   'Where did Tharun study?'

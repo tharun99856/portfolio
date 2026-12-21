@@ -10,7 +10,7 @@ export const LINKEDIN_POSTS = [
     excerpt: 'me: "are you sure?" | AI: "You\'re absolutely right, I apologize..." | me: "I didn\'t even say it was wrong" | I ran this 484 times for a research paper on LLM capitulation behavior.',
     url: 'https://www.linkedin.com/feed/update/urn:li:activity:7528258092283650048/',
     tags: ['AI Research', 'LLM Behavior', 'Research Paper', 'Behavioral AI', 'AIAlignment', 'CriticalThinking'],
-    relatedWork: '/research/the-capitulation-problem-a-conditional-optimization-framework'
+    relatedWork: '/research/the-capitulation-problem'
   },
   {
     title: 'Portfolio Launch - Projects, Code & Experiments',

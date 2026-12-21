@@ -1,0 +1,3 @@
+# PDFs are binary even when they hold no NUL bytes (ReportLab writes ASCII85 streams),
+# so line-ending conversion must never touch them.
+*.pdf binary

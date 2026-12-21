@@ -180,7 +180,7 @@ ul, ol { padding: 0; list-style: none; }
 .tube video { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; --pic: saturate(0.85) contrast(1.08); filter: var(--pic); }
 .tube img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; --pic: saturate(0.85) contrast(1.05); filter: var(--pic); }
 .tube-static {
-  position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 0.4s;
+  position: absolute; inset: 0; display: grid; place-items: center; transition: opacity 0.4s; pointer-events: none;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 0.75 0 0 0 0 0.45 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   animation: staticmove 0.25s steps(4) infinite;
 }
@@ -420,6 +420,8 @@ main { position: relative; z-index: 1; padding-top: calc(var(--osd-h) + clamp(28
 .lede { font-size: clamp(16px, 1.5vw, 19px); color: var(--text); line-height: 1.7; }
 .related { margin-top: clamp(72px, 9vw, 120px); }
 .related > h2 { font-size: clamp(22px, 2.6vw, 34px); margin-bottom: 10px; }
+.gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: clamp(20px, 3vw, 36px); margin-top: clamp(48px, 6vw, 80px); }
+.gallery figcaption { margin-top: 12px; font-size: 13.5px; color: var(--text-3); }
 @media (max-width: 960px) { .detail-grid { grid-template-columns: 1fr; } .detail-media { position: static; } }
 
 /* about */
@@ -435,18 +437,23 @@ main { position: relative; z-index: 1; padding-top: calc(var(--osd-h) + clamp(28
 .edu h3 { font-size: 18px; margin-top: 6px; }
 .edu .school { color: var(--text); font-weight: 600; font-size: 14.5px; margin-top: 4px; }
 .edu p:not([class]) { color: var(--text-2); font-size: 14.5px; margin-top: 6px; }
+/* a certificate is read, not glanced at: wide, uncropped, true colour */
+.edu article.cert { grid-template-columns: minmax(0, 340px) minmax(0, 1fr); align-items: center; }
+.edu article.cert img { width: 100%; height: auto; aspect-ratio: 1400 / 990; object-fit: contain; filter: none; background: #fff; border-radius: 6px; }
 .skills { display: grid; gap: 0; }
 .skills div { display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px solid var(--line); }
 .skills dt { font: 400 19px/1.2 var(--f-vt); color: var(--phos); letter-spacing: 0.04em; }
 .skills dd { color: var(--text-2); font-size: 14px; }
 @media (max-width: 960px) { .about { grid-template-columns: 1fr; } .about .monitor { position: static; max-width: 520px; } }
-@media (max-width: 520px) { .skills div { grid-template-columns: 1fr; gap: 4px; } .edu article { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .skills div { grid-template-columns: 1fr; gap: 4px; } .edu article, .edu article.cert { grid-template-columns: 1fr; } }
 
 /* contact */
 .contact-big { font-size: clamp(36px, 8.5vw, 150px); }
 .email { display: inline-block; margin-top: 8px; font: 600 clamp(20px, 4vw, 52px)/1.1 var(--f-mono); color: var(--phos-hi); text-decoration: none; overflow-wrap: anywhere; }
 .email:hover { color: var(--cyan); }
-.resumes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.resumes { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+/* Five résumés: one row on wide screens, 3 + 2 on laptops and tablets, one column on phones (below). */
+@media (max-width: 1180px) { .resumes { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 .resumes a { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; text-transform: none; letter-spacing: 0; font-family: var(--f-mono); padding: 18px; font-size: 13px; }
 .resumes a b { font: 700 13px/1.2 var(--f-disp); letter-spacing: 0.08em; text-transform: uppercase; }
 .strip { margin-top: 64px; }

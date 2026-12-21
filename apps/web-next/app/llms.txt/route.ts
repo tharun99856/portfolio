@@ -33,7 +33,7 @@ export function GET() {
     '## Systems & tools',
     ...lines('systems'),
     '',
-    '## Product studies',
+    '## Product studies & pitches',
     ...lines('product-studies'),
     '',
     '## Research papers',

@@ -3,7 +3,7 @@
 // record it came from.
 
 import { ITEMS, SCHOOLING, LINKS, RESUMES, division } from './records';
-import { ABOUT, SKILL_GROUPS, SKILLS, CONTACT, NAV_CONTACT_LINKS, HERO } from './content';
+import { ABOUT, SKILL_GROUPS, SKILLS, CONTACT, NAV_CONTACT_LINKS, HERO, CERTIFICATES } from './content';
 
 const sentences = (text) => (text || '').split(/(?<=[.!?])\s+(?=[A-Z0-9"“₹])/).map((x) => x.trim()).filter((x) => x.length > 12);
 
@@ -15,8 +15,10 @@ function buildCorpus() {
 
   add('ABOUT', 'About Tharun', '/about', [
     `${HERO.name}: ${HERO.title}. ${HERO.subtitle}.`,
-    ...sentences(HERO.description), ...sentences(ABOUT.lead), ...sentences(ABOUT.body)
+    ...sentences(HERO.description), ...sentences(ABOUT.lead), ...sentences(ABOUT.body), ...sentences(ABOUT.pitching)
   ]);
+
+  add('CERTS', 'Certificates', '/about#certificates', CERTIFICATES.map((c) => `Certificate: ${c.title} from ${c.issuer}, completed ${c.date}. ${c.description}`));
 
   add('NOTES', 'Notes on this portfolio', '/', [
     `This site is Tharun Rathod's personal portfolio. The Archivist is its assistant and answers only from what the portfolio contains.`,
@@ -58,8 +60,12 @@ function buildCorpus() {
     } else {
       const div = division(it.division).name;
       add(it.code, T, it.href, [
-        `${T} is listed under ${div === 'Product studies' ? 'product teardowns and proposals' : div}.`,
+        `${T} is listed under ${div.startsWith('Product studies') ? 'product teardowns, proposals and pitches' : div}.`,
         it.sub && `${T}: ${it.sub}`,
+        it.period && `${T} date: ${it.period}.`,
+        it.outcome && `${T} outcome: ${it.outcome}.`,
+        it.credit && `${T}, credit: ${it.credit}`,
+        it.status && `${T}, status: ${it.status}`,
         ...it.bullets.filter((b) => b !== it.sub).flatMap(sentences).map((x) => `${T}: ${x}`),
         it.insight && `${T}, engineering note: ${it.insight}`,
         ...it.highlights.map((x) => `${T}, detail: ${x}`),
@@ -88,7 +94,7 @@ const EXPAND = {
   hire: ['contact', 'resume'], cv: ['resume'], resume: ['resumes'], skill: ['skills'], stack: ['technologies'],
   tech: ['technologies'], llm: ['model', 'language'], ai: ['llm', 'model'], compiler: ['rune'], health: ['healthcare', 'phc', 'clinic'],
   clinic: ['phc'], education: ['edcore'], founder: ['founded', 'edcore'], startup: ['founder'], user: ['users'],
-  linguistic: ['linguistics', 'phonological'], project: ['projects'], built: ['build', 'shipped'], build: ['built', 'shipped', 'building'], make: ['built', 'build'], made: ['built', 'build'], number: ['figure', 'metric'], figure: ['number', 'metric']
+  linguistic: ['linguistics', 'phonological'], project: ['projects'], pitch: ['pitched', 'proposal'], pitched: ['pitch', 'proposal'], competition: ['place', 'markhub24'], won: ['place', 'outcome'], certificate: ['certificates', 'pmcurve'], certification: ['certificate', 'pmcurve'], toddy: ['kallu'], kallu: ['toddy', 'indobevs'], dna: ['genome'], built: ['build', 'shipped'], build: ['built', 'shipped', 'building'], make: ['built', 'build'], made: ['built', 'build'], number: ['figure', 'metric'], figure: ['number', 'metric']
 };
 
 // Plural strip, then a 7-character prefix: crude, but it joins simulated/simulation and publication/published.

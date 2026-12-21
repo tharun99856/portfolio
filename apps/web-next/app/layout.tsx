@@ -129,7 +129,8 @@ const jsonLd = {
       founder: { '@type': 'Organization', name: 'Edcore', url: LINKS.edcore, description: 'Education platform with 220+ users across exam prep, college selection, and career guidance' },
       sameAs: [LINKS.linkedin, LINKS.linkedin2, LINKS.github, LINKS.scholar, 'https://www.instagram.com/tharunr05/', 'https://zenodo.org/communities/tharun-rathod'],
       hasCredential: [
-        { '@type': 'EducationalOccupationalCredential', name: 'B.Tech Electrical Engineering', credentialCategory: 'degree', educationalLevel: 'Undergraduate' }
+        { '@type': 'EducationalOccupationalCredential', name: 'B.Tech Electrical Engineering', credentialCategory: 'degree', educationalLevel: 'Undergraduate' },
+        { '@type': 'EducationalOccupationalCredential', name: 'Product-led Growth Program', credentialCategory: 'certificate', recognizedBy: { '@type': 'Organization', name: 'pmcurve' } }
       ],
       award: [
         'JEE Advanced 2023 - AIR 23,496',

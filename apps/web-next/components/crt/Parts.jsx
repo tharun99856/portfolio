@@ -36,14 +36,31 @@ export function Bezel({ children, className = '' }) {
   );
 }
 
+// Screenshots keep their own shape (or are letterboxed) instead of being cropped to the tube.
+const shape = (m) => (m.ratio ? { aspectRatio: m.ratio, ...(m.fit ? { objectFit: m.fit } : {}) } : undefined);
+
 export function Media({ media, title }) {
   if (!media) return null;
   return (
     <Bezel>
       {media.type === 'video'
-        ? <TubeVideo src={media.src} title={title} />
-        : <div className="tube"><img src={href(media.src)} alt={`${title} screenshot`} loading="lazy" decoding="async" /></div>}
+        ? <TubeVideo src={media.src} title={title} poster={media.poster} ratio={media.ratio} />
+        : <div className="tube"><img src={href(media.src)} alt={`${title} screenshot`} style={shape(media)} loading="lazy" decoding="async" /></div>}
     </Bezel>
+  );
+}
+
+export function Gallery({ items }) {
+  if (!items?.length) return null;
+  return (
+    <div className="gallery">
+      {items.map((g) => (
+        <figure key={g.src} data-reveal>
+          <Bezel><div className="tube"><img src={href(g.src)} alt={g.alt} style={shape(g)} loading="lazy" decoding="async" /></div></Bezel>
+          <figcaption>{g.alt}</figcaption>
+        </figure>
+      ))}
+    </div>
   );
 }
 
