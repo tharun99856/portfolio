@@ -1,9 +1,4 @@
-// Re-mounts on every navigation, so each page arrives like a channel change.
+// Pages arrive with a soft fade (see .page-in in globals.css).
 export default function Template({ children }: { children: React.ReactNode }) {
-  return (
-    <div className="chan">
-      <div className="chan-static" aria-hidden="true" />
-      {children}
-    </div>
-  )
+  return <div className="page-in">{children}</div>
 }

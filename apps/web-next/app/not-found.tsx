@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
-import Wire from '@/components/crt/Wire'
+import Wire from '@/components/space/Wire'
+import { TRACKS } from '@/lib/tracks'
 
 export const metadata: Metadata = {
   title: '404 - Page Not Found | Tharun Rathod',
@@ -14,31 +15,16 @@ export const metadata: Metadata = {
 export default function NotFound() {
   return (
     <main id="main" className="page">
-      <div className="wrap" style={{ minHeight: '70vh', display: 'flex', flexDirection: 'column', justifyContent: 'center', alignItems: 'center', textAlign: 'center' }}>
-        <h1 className="emboss" style={{ fontSize: '4rem', marginBottom: '1rem' }}>
-          <Wire lens>404</Wire>
-        </h1>
-        <p style={{ fontSize: '1.5rem', marginBottom: '2rem', opacity: 0.8 }}>
-          Page not found. The URL might be incorrect or the page may have moved.
-        </p>
-        <div style={{ display: 'flex', gap: '1rem', flexWrap: 'wrap', justifyContent: 'center' }}>
-          <Link href="/" className="key amber">
-            Go Home
-          </Link>
-          <Link href="/about" className="key">
-            About
-          </Link>
-          <Link href="/flagship" className="key">
-            Projects
-          </Link>
-          <Link href="/research" className="key">
-            Research
-          </Link>
-          <Link href="/articles" className="key">
-            Articles
-          </Link>
+      <header className="wrap page-head lost">
+        <p className="eyebrow">Error 404</p>
+        <h1 className="page-title"><Wire lens>Lost in space.</Wire></h1>
+        <p className="page-intro">This page drifted off, or never existed. Try one of these instead.</p>
+        <div className="keys" style={{ marginTop: 28 }}>
+          <Link href="/" className="btn btn-primary">Home</Link>
+          {TRACKS.map((t) => <Link key={t.slug} href={`/#${t.slug}`} className="btn">{t.name}</Link>)}
+          <Link href="/articles" className="btn">Writing</Link>
         </div>
-      </div>
+      </header>
     </main>
   )
 }

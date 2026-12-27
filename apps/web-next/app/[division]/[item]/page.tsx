@@ -1,12 +1,14 @@
 import { ViewTransition } from 'react'
 import { notFound } from 'next/navigation'
 import type { Metadata } from 'next'
-import { ITEMS, division, item as getItem, itemsIn, relatedTo } from '@/lib/records'
+import { ITEMS, item as getItem } from '@/lib/records'
 import { PERSON_ID, canonical } from '@/lib/site'
-import Constellation from '@/components/crt/Constellation'
-import { Crumbs, Gallery, Keys, Media, StepNav, Tags } from '@/components/crt/Parts'
-import Wire from '@/components/crt/Wire'
-import { boxName, FLY_OUT } from '@/components/crt/fly'
+import { primaryTrack, trackItems, shortTitle } from '@/lib/tracks'
+import { Crumbs, Gallery, Keys, Media, StepNav, Tags } from '@/components/space/Parts'
+import WorkCard from '@/components/space/WorkCard'
+import Plate from '@/components/space/Plate'
+import Wire from '@/components/space/Wire'
+import { FLY_IN, FLY_OUT } from '@/components/space/fly'
 
 export function generateStaticParams() {
   return ITEMS.map((it) => ({ division: it.division, item: it.slug }))
@@ -53,59 +55,65 @@ const delay = (ms: number) => ({ '--d': `${ms}ms` }) as React.CSSProperties
 export default async function ItemPage({ params }: Params) {
   const { division: dSlug, item: iSlug } = await params
   const it = getItem(dSlug, iSlug)
-  const d = division(dSlug)
-  if (!it || !d) notFound()
+  if (!it) notFound()
 
-  const siblings = itemsIn(d.slug)
+  const track = primaryTrack(it.href)
+  const home = track ? { href: `/#${track.slug}`, title: track.name } : { href: '/', title: 'Home' }
+  const siblings = track ? trackItems(track).map((c) => c.item) : []
   const i = siblings.findIndex((x) => x.href === it.href)
-  const prev = siblings[i - 1]
-  const next = siblings[i + 1]
-  const related = relatedTo(it)
+  const prev = i > 0 ? siblings[i - 1] : null
+  const next = i >= 0 && i < siblings.length - 1 ? siblings[i + 1] : null
+  const related = track ? trackItems(track).filter((c) => c.item.href !== it.href).slice(0, 3) : []
 
   // A build reads its engineering note first; a pitch or study tells what happened, then where it stands.
   const story = it.division === 'product-studies'
   const note = it.kind === 'work' && it.insight ? (
-    <section className="panel-note glass" data-reveal>
-      <h2 className="emboss-sm"><Wire lens>{story ? 'Where it stands' : 'Engineering note'}</Wire></h2>
+    <section className="note-block" data-reveal>
+      <h2>{story ? 'Where it stands' : 'Engineering note'}</h2>
       <p>{it.insight}</p>
     </section>
   ) : null
   const details = it.kind === 'work' && it.highlights.length > 0 ? (
-    <section className="panel-note glass" data-reveal>
-      <h2 className="emboss-sm"><Wire lens>{it.highlightsLabel || 'Details'}</Wire></h2>
+    <section className="note-block" data-reveal>
+      <h2>{it.highlightsLabel || 'Details'}</h2>
       <ul className="bullets">{it.highlights.map((h) => <li key={h}>{h}</li>)}</ul>
     </section>
   ) : null
 
+  const label = it.kind === 'role' ? it.period : [it.period, it.outcome].filter(Boolean).join(' · ')
+  const intro = it.kind === 'role' ? it.company : it.kind === 'paper' ? it.meta : it.sub
+
   return (
-    // Shares its name with this item's box on the division page: the box grows into this page.
-    <ViewTransition name={boxName(it.href)} share="fly" default="none">
-    <main id="main" className="page">
+    // Arrives from a card with the warp; leaving back to the doors settles out.
+    <ViewTransition enter={{ 'fly-in': 'warp-in', 'fly-out': 'warp-back', default: 'none' }} exit={{ 'fly-out': 'warp-away', 'fly-in': 'warp-out', default: 'none' }} default="none">
+    <main id="main" className="page item" style={track ? ({ '--accent': track.accent } as React.CSSProperties) : undefined}>
       <header className="wrap page-head">
-        <Crumbs trail={[{ label: 'Map', href: '/' }, { label: d.name, href: `/${d.slug}`, types: FLY_OUT }, { label: it.kind === 'role' ? it.company : it.title.split(':')[0].split(' - ')[0] }]} />
-        {it.period && <p className="label-vt" data-reveal>{it.kind === 'role' ? it.period : [it.period, it.outcome].filter(Boolean).join(' · ')}</p>}
-        <h1 className="emboss page-title is-item" data-reveal><Wire lens>{it.title}</Wire></h1>
-        <p className="page-intro" data-reveal style={delay(120)}>{it.kind === 'role' ? it.company : it.kind === 'paper' ? it.meta : it.sub}</p>
+        <Crumbs trail={[{ label: 'Home', href: '/' }, ...(track ? [{ label: track.name, href: home.href, types: FLY_OUT }] : []), { label: shortTitle(it) }]} />
+        {label && <p className="eyebrow accent" data-reveal style={{ marginTop: 26 }}>{label}</p>}
+        <h1 className="page-title is-item" data-reveal><Wire lens>{it.title}</Wire></h1>
+        <p className="page-intro" data-reveal style={delay(120)}>{intro}</p>
       </header>
 
       <article className="wrap detail">
         {it.kind === 'work' && (
-          <div className={`detail-grid${it.media ? '' : ' no-media'}`}>
-            {it.media && <div className="detail-media" data-reveal><Media media={it.media} title={it.title} /></div>}
+          <div className="detail-grid">
+            <div className="detail-media" data-reveal>
+              {it.media ? <Media media={it.media} title={it.title} /> : <div className="frame plate-frame"><Plate id={it.href} /></div>}
+            </div>
             <div className="detail-body">
-              {it.apps && <p className="label-vt" data-reveal>{it.apps}</p>}
+              {it.apps && <p className="eyebrow" data-reveal>{it.apps}</p>}
               {it.credit && <p className="finding" data-reveal><b>Credit</b>{it.credit}</p>}
               {it.bullets.filter((b) => b !== it.sub).length > 0 && (
                 <ul className="bullets" data-reveal>{it.bullets.filter((b) => b !== it.sub).map((b) => <li key={b}>{b}</li>)}</ul>
               )}
               {it.metrics.length > 0 && (
-                <dl className="metrics" data-reveal>{it.metrics.map((m) => <div key={m.label} className="lcd"><b>{m.value}</b><span>{m.label}</span></div>)}</dl>
+                <dl className="metrics" data-reveal>{it.metrics.map((m) => <div key={m.label}><dd>{m.value}</dd><span>{m.label}</span></div>)}</dl>
               )}
               {story ? <>{details}{note}</> : <>{note}{details}</>}
               {it.rows && (
-                <section className="panel-note glass" data-reveal>
-                  <h2 className="emboss-sm"><Wire lens>The teardown</Wire></h2>
-                  <table className="battle"><tbody>{it.rows.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td></tr>)}</tbody></table>
+                <section className="note-block" data-reveal>
+                  <h2>The teardown</h2>
+                  <table className="compare"><tbody>{it.rows.map((r) => <tr key={r[0]}><td>{r[0]}</td><td>{r[1]}</td></tr>)}</tbody></table>
                   {it.closing && <p style={{ marginTop: 14 }}>{it.closing}</p>}
                 </section>
               )}
@@ -117,46 +125,51 @@ export default async function ItemPage({ params }: Params) {
         {it.kind === 'work' && <Gallery items={it.gallery} />}
 
         {it.kind === 'paper' && (
-          <div className="detail-text">
-            <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(paperSchema(it)) }} />
-            <p className="lede" data-reveal>{it.description}</p>
-            {it.finding && <p className="finding" data-reveal><b>Finding</b>{it.finding}</p>}
-            <div data-reveal><Tags items={it.tags} label="Topics" /><Keys links={it.links} /></div>
+          <div className="detail-grid">
+            <div className="detail-media" data-reveal><div className="frame plate-frame"><Plate id={it.href} /></div></div>
+            <div className="detail-body">
+              <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(paperSchema(it)) }} />
+              <p className="lede-text" data-reveal>{it.description}</p>
+              {it.finding && <p className="finding" data-reveal><b>Finding</b>{it.finding}</p>}
+              <div data-reveal><Tags items={it.tags} label="Topics" /><Keys links={it.links} /></div>
+            </div>
           </div>
         )}
 
         {it.kind === 'role' && (
-          <div className="detail-text">
-            <ul className="bullets big" data-reveal>{sentences(it.description).map((s) => <li key={s}>{s}</li>)}</ul>
-            <div data-reveal><Tags items={it.tags} label="Skills" /></div>
+          <div className="detail-grid">
+            <div className="detail-media" data-reveal><div className="frame plate-frame"><Plate id={it.href} /></div></div>
+            <div className="detail-body">
+              <ul className="bullets big" data-reveal>{sentences(it.description).map((s) => <li key={s}>{s}</li>)}</ul>
+              <div data-reveal><Tags items={it.tags} label="Skills" /></div>
+            </div>
           </div>
         )}
       </article>
 
-      {related.length > 0 && (
+      {related.length > 0 && track && (
         <section className="wrap related" aria-labelledby="rel-h">
-          <h2 id="rel-h" className="emboss-sm" data-reveal><Wire lens>{`More in ${d.name}`}</Wire></h2>
-          <p className="hint" data-reveal>Linked by shared tools and skill areas. Hover a box to see what they share.</p>
-          <div data-reveal style={delay(140)}>
-            <Constellation
-              variant="orbit"
-              nodes={related.map((r, k) => ({
-                id: r.item.href, href: r.item.href, area: ['a', 'b', 'c', 'd', 'e', 'f'][k],
-                title: r.item.kind === 'role' ? r.item.company : r.item.title.split(':')[0].split(' - ')[0],
-                kicker: r.label
-              }))}
-              edges={related.map((r) => ({ a: '__center', b: r.item.href, label: r.label }))}
-              centerLabel={it.title}
-              center={<div className="core core-text"><span className="emboss-sm">{it.kind === 'role' ? it.company : it.title.split(':')[0].split(' - ')[0]}</span></div>}
-            />
+          <p className="eyebrow accent" data-reveal>{track.name}</p>
+          <h2 id="rel-h" className="block-title" data-reveal style={{ marginTop: 10 }}>More from this track</h2>
+          <div className="cards" data-reveal style={delay(120)}>
+            {related.map(({ item: r, title, blurb }) => (
+              <WorkCard
+                key={r.href}
+                href={r.href}
+                title={title}
+                blurb={blurb}
+                media={r.media ? { type: r.media.type, src: r.media.src, poster: r.media.poster, fit: r.media.fit } : null}
+                plate={<Plate id={r.href} />}
+              />
+            ))}
           </div>
         </section>
       )}
 
       <div className="wrap">
         <StepNav
-          prev={prev ? { href: prev.href, title: prev.kind === 'role' ? prev.company : prev.title.split(':')[0].split(' - ')[0] } : { href: `/${d.slug}`, title: `All ${d.name}`, types: FLY_OUT }}
-          next={next ? { href: next.href, title: next.kind === 'role' ? next.company : next.title.split(':')[0].split(' - ')[0] } : { href: `/${d.slug}`, title: `All ${d.name}`, types: FLY_OUT }}
+          prev={prev ? { href: prev.href, title: shortTitle(prev), types: FLY_IN } : { href: home.href, title: `Back to ${home.title}`, types: FLY_OUT }}
+          next={next ? { href: next.href, title: shortTitle(next), types: FLY_IN } : { href: home.href, title: `Back to ${home.title}`, types: FLY_OUT }}
         />
       </div>
     </main>

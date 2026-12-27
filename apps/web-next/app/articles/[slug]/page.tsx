@@ -3,7 +3,7 @@ import Link from 'next/link'
 import { notFound } from 'next/navigation'
 import { SITE_ORIGIN } from '@/lib/site'
 import { ALL_EXTERNAL_CONTENT } from '@/lib/external-content'
-import Wire from '@/components/crt/Wire'
+import Wire from '@/components/space/Wire'
 
 type Props = {
   params: Promise<{ slug: string }>
@@ -89,25 +89,25 @@ export default async function ArticlePage({ params }: Props) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} 
       />
       
-      <main id="main" className="page-article">
+      <main id="main" className="page">
         <div className="wrap">
-          <nav className="breadcrumb" data-reveal>
+          <nav className="crumbs" data-reveal>
             <Link href="/">Home</Link> / <Link href="/articles">Articles</Link> / {content.title}
           </nav>
 
           <article>
-            <header className="article-header">
+            <header className="page-head">
               <div className="article-meta" data-reveal>
                 <time dateTime={content.date}>{formatDate(content.date)}</time>
                 <span className="separator">·</span>
                 <span>Tharun Rathod</span>
               </div>
               
-              <h1 className="emboss article-title" data-reveal>
+              <h1 className="page-title is-item" data-reveal>
                 <Wire lens>{content.title}</Wire>
               </h1>
               
-              <p className="lead article-description" data-reveal>
+              <p className="page-intro" data-reveal>
                 {content.description}
               </p>
 
@@ -142,13 +142,13 @@ export default async function ArticlePage({ params }: Props) {
                   href={content.url} 
                   target="_blank" 
                   rel="noopener noreferrer"
-                  className="btn-primary btn-large"
+                  className="btn btn-primary"
                 >
                   Read full post on LinkedIn ↗
                 </a>
                 
                 {content.relatedWork && (
-                  <Link href={content.relatedWork} className="btn-secondary btn-large">
+                  <Link href={content.relatedWork} className="btn">
                     View related project
                   </Link>
                 )}
@@ -161,7 +161,7 @@ export default async function ArticlePage({ params }: Props) {
                     href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(SITE_ORIGIN + '/articles/' + slug)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="share-btn"
+                    className="btn"
                   >
                     Share on LinkedIn
                   </a>
@@ -169,7 +169,7 @@ export default async function ArticlePage({ params }: Props) {
                     href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(SITE_ORIGIN + '/articles/' + slug)}&text=${encodeURIComponent(content.title)}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="share-btn"
+                    className="btn"
                   >
                     Share on Twitter
                   </a>
@@ -182,8 +182,8 @@ export default async function ArticlePage({ params }: Props) {
             <h2>More from Tharun Rathod</h2>
             <div className="related-links">
               <Link href="/articles" className="related-link">← All articles</Link>
-              <Link href="/research" className="related-link">Research papers →</Link>
-              <Link href="/product-studies" className="related-link">Product studies →</Link>
+              <Link href="/#research" className="related-link">Research papers →</Link>
+              <Link href="/#product" className="related-link">Product studies →</Link>
             </div>
           </aside>
         </div>

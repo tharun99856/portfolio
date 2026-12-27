@@ -1,18 +1,19 @@
 import type { Metadata, Viewport } from 'next'
-import '@fontsource/unbounded/700.css'
-import '@fontsource/unbounded/800.css'
-import '@fontsource/vt323/400.css'
-import '@fontsource/ibm-plex-mono/400.css'
-import '@fontsource/ibm-plex-mono/500.css'
-import '@fontsource/ibm-plex-mono/600.css'
+import '@fontsource/newsreader/latin-300.css'
+import '@fontsource/newsreader/latin-300-italic.css'
+import '@fontsource/newsreader/latin-400.css'
+import '@fontsource/newsreader/latin-400-italic.css'
+import '@fontsource/schibsted-grotesk/latin-400.css'
+import '@fontsource/schibsted-grotesk/latin-500.css'
+import '@fontsource/ibm-plex-mono/latin-400.css'
 import 'lenis/dist/lenis.css'
 import './globals.css'
-import CrtBackground from '@/components/crt/CrtBackground'
-import SmoothScroll from '@/components/crt/SmoothScroll'
-import Boot from '@/components/crt/Boot'
-import Osd from '@/components/crt/Osd'
-import Archivist from '@/components/crt/Archivist'
-import LiquidLens from '@/components/crt/LiquidLens'
+import Sky from '@/components/space/Sky'
+import SmoothScroll from '@/components/space/SmoothScroll'
+import LiquidLens from '@/components/space/LiquidLens'
+import Header from '@/components/space/Header'
+import Footer from '@/components/space/Footer'
+import { TRACKS } from '@/lib/tracks'
 import { SITE_ORIGIN, SITE_NAME, SITE_DESCRIPTION, PORTRAIT, HERO_SHOT, OG_IMAGE, PERSON_ID, imageObject } from '@/lib/site'
 import { CONTACT } from '@/lib/content'
 import { LINKS } from '@/lib/portfolio-data'
@@ -97,7 +98,7 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
   maximumScale: 5,
-  themeColor: '#060504'
+  themeColor: '#05070d'
 }
 
 const jsonLd = {
@@ -183,21 +184,23 @@ const jsonLd = {
   ]
 }
 
+// Runs before first paint: marks JS as on, and opens a linked door (/#product)
+// so its panel is already showing when the page appears.
+const bootScript = `(function(){var d=document.documentElement;d.classList.add('js');try{var h=decodeURIComponent(location.hash.slice(1));if(${JSON.stringify(TRACKS.map((t) => t.slug))}.indexOf(h)>-1)d.dataset.track=h;}catch(e){}})()`
+
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en" suppressHydrationWarning>
       <body>
-        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+        <script dangerouslySetInnerHTML={{ __html: bootScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         <a className="skip" href="#main">Skip to content</a>
-        <CrtBackground />
-        <Osd />
+        <Sky />
+        <Header />
         {children}
+        <Footer />
         <SmoothScroll />
         <LiquidLens />
-        <Archivist />
-        <div className="crt-overlay" aria-hidden="true" />
-        <Boot />
       </body>
     </html>
   )

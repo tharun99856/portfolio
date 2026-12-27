@@ -93,7 +93,9 @@ A full-viewport canvas behind everything:
   planets, no horizon, no caption. The generator script and its inputs live outside the
   repo and are never committed.
 - **Work layer: Tharun's work as stars.** Every project, paper, pitch and role is one
-  slightly brighter star, positioned left-to-right by year, brightness by scale of work.
+  slightly brighter star, placed in its track's region of the sky (items shared by two
+  tracks sit between them), flagship builds brightest. Most items carry no date, so
+  stars are not placed by year.
   Hover shows its name; click opens it. Opening a door draws faint lines joining that
   track's stars into its constellation, tinted with the track accent.
 - Faint by design; never competes with text. Static frame under reduced motion.

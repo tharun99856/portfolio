@@ -10,8 +10,8 @@ export const HERO = {
 };
 
 export const ABOUT = {
-  lead: 'Solo founder building products from 0→1. Ships production systems end-to-end - product vision, technical architecture, user acquisition, revenue. Edcore (220+ users, 4 live modules), Rune (optimizing compiler), SmartAsset (enterprise infrastructure), and 7+ shipped projects. Founder-engineer who writes code, talks to users, and owns P&L.',
-  body: 'My B.Tech is in Electrical Engineering, but the real work is building companies. I\'m a solo founder who ships production systems - from zero to live users - across education (Edcore, 220+ students), healthcare (PHC queue systems), developer tools (MCP servers, repo visualization), and enterprise infrastructure. Product strategy, full-stack execution, and go-to-market - all solo. The degree taught me circuits. The startups taught me everything else: customer discovery, unit economics, retention loops, and shipping fast under constraints.',
+  lead: 'Founder-engineer. I take products from zero to live: the problem, the product, the code and the growth. Edcore is the main one, with four live modules; Rune, SmartAsset and seven more shipped projects sit around it.',
+  body: 'My B.Tech is in Electrical Engineering; the building happened alongside it, mostly solo, across education (Edcore), healthcare (a PHC queue system), developer tools (MCP servers, repository maps) and enterprise systems. The degree taught me circuits. Building taught me customer discovery, unit economics, retention loops and shipping fast under constraints.',
   pitching: 'Lately I have been taking ideas to the people who could back them: Edcore to investors at TiDES, and a packaged-toddy brand called KALLU to IndoBevs, the company behind Bro Code. IndoBevs said no, and I wrote down why.'
 };
 

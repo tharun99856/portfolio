@@ -1,6 +1,6 @@
 import { MetadataRoute } from 'next'
 import { SITE_ORIGIN } from '@/lib/site'
-import { ITEMS, DIVISIONS } from '@/lib/records'
+import { ITEMS } from '@/lib/records'
 import { ALL_EXTERNAL_CONTENT } from '@/lib/external-content'
 
 export default function sitemap(): MetadataRoute.Sitemap {
@@ -16,12 +16,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     }
   ]
 
-  // Division pages (About, Projects, Research, etc.)
-  DIVISIONS.forEach(division => {
+  // About and Contact (the old category pages are now doors on the home page)
+  ;['about', 'contact'].forEach(slug => {
     routes.push({
-      url: `${SITE_ORIGIN}/${division.slug}`,
+      url: `${SITE_ORIGIN}/${slug}`,
       lastModified: now,
-      changeFrequency: 'weekly',
+      changeFrequency: 'monthly',
       priority: 0.9,
     })
   })

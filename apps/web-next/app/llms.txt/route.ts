@@ -1,4 +1,5 @@
-import { COLLECTIONS, ITEMS } from '@/lib/records'
+import { ITEMS } from '@/lib/records'
+import { TRACKS } from '@/lib/tracks'
 import { RESUMES } from '@/lib/portfolio-data'
 import { ENTITY_SUMMARY } from '@/lib/content'
 import { SITE_ORIGIN, SITE_NAME, SITE_DESCRIPTION } from '@/lib/site'
@@ -20,7 +21,7 @@ export function GET() {
     ENTITY_SUMMARY,
     '',
     '## Sections',
-    ...COLLECTIONS.map((d) => `- [${d.name}](${SITE_ORIGIN}/${d.slug}): ${d.intro}`),
+    ...TRACKS.map((t) => `- [${t.name}](${SITE_ORIGIN}/#${t.slug}): ${t.teaser}`),
     `- [About](${SITE_ORIGIN}/about)`,
     `- [Contact](${SITE_ORIGIN}/contact)`,
     '',

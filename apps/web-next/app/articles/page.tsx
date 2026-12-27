@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import Link from 'next/link'
 import { SITE_ORIGIN } from '@/lib/site'
 import { EXTERNAL_CONTENT_META, CONTENT_BY_TYPE } from '@/lib/external-content'
-import Wire from '@/components/crt/Wire'
+import Wire from '@/components/space/Wire'
 
 export const metadata: Metadata = {
   title: EXTERNAL_CONTENT_META.title,
@@ -30,14 +30,14 @@ export default function ArticlesPage() {
   const { linkedin, youtube, medium } = CONTENT_BY_TYPE
 
   return (
-    <main id="main" className="page-simple">
+    <main id="main" className="page">
       <div className="wrap">
-        <header className="page-header">
-          <p className="kicker">Articles & Posts</p>
-          <h1 className="emboss" data-reveal>
+        <header className="page-head">
+          <p className="eyebrow">Articles & Posts</p>
+          <h1 className="page-title" data-reveal>
             <Wire lens>Published Writing</Wire>
           </h1>
-          <p className="lead" data-reveal>
+          <p className="page-intro" data-reveal>
             Product analysis, AI research, startup building, and technical deep-dives. 
             Published across LinkedIn, Medium, and YouTube.
           </p>
@@ -70,14 +70,14 @@ export default function ArticlesPage() {
                     ))}
                   </div>
                   <div className="article-actions">
-                    <Link href={`/articles/${post.slug}`} className="btn-secondary">
+                    <Link href={`/articles/${post.slug}`} className="btn">
                       Read summary
                     </Link>
                     <a 
                       href={post.url} 
                       target="_blank" 
                       rel="noopener noreferrer"
-                      className="btn-primary"
+                      className="btn btn-primary"
                     >
                       View on LinkedIn ↗
                     </a>
@@ -143,8 +143,8 @@ export default function ArticlesPage() {
         <section className="cta-section" data-reveal>
           <h2>Looking for more?</h2>
           <p>
-            Check out my <Link href="/research">research papers</Link>, <Link href="/product-studies">product studies</Link>, 
-            or <Link href="/flagship">flagship projects</Link>. For professional updates, follow me on{' '}
+            Check out my <Link href="/#research">research papers</Link>, <Link href="/#product">product studies</Link>, 
+            or <Link href="/#engineering">flagship projects</Link>. For professional updates, follow me on{' '}
             <a href="https://www.linkedin.com/in/tharun-rathod" target="_blank" rel="noopener noreferrer">
               LinkedIn
             </a>.

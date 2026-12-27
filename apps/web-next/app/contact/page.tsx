@@ -1,9 +1,8 @@
 import type { Metadata } from 'next'
 import { CONTACT, NAV_CONTACT_LINKS } from '@/lib/content'
 import { LINKS, RESUMES } from '@/lib/portfolio-data'
-import AskKey from '@/components/crt/AskKey'
-import { Crumbs, StepNav } from '@/components/crt/Parts'
-import Wire from '@/components/crt/Wire'
+import { Crumbs, StepNav } from '@/components/space/Parts'
+import Wire from '@/components/space/Wire'
 
 export const metadata: Metadata = {
   title: 'Contact Tharun Rathod | Product Engineer & AI Researcher',
@@ -38,39 +37,37 @@ export default function Contact() {
   return (
     <main id="main" className="page">
       <header className="wrap page-head">
-        <Crumbs trail={[{ label: 'Map', href: '/' }, { label: 'Contact' }]} />
-        <h1 className="emboss page-title contact-big" data-reveal><Wire lens>{CONTACT.heading}</Wire></h1>
+        <Crumbs trail={[{ label: 'Home', href: '/' }, { label: 'Contact' }]} />
+        <h1 className="page-title" data-reveal style={{ marginTop: 26 }}><Wire lens>{CONTACT.heading}</Wire></h1>
         <p className="page-intro" data-reveal style={delay(120)}>{CONTACT.lead}</p>
-        <p className="page-intro dim" data-reveal style={delay(180)}>{CONTACT.body}</p>
       </header>
 
       <section className="wrap">
         <a className="email" href={`mailto:${CONTACT.email}`} data-reveal>{CONTACT.email}</a>
+        <p className="page-intro" data-reveal style={{ marginTop: 18 }}>{CONTACT.locations}</p>
 
-        <h2 className="emboss-sm sub-title" data-reveal><Wire lens>{CONTACT.resumeHeading}</Wire></h2>
+        <h2 className="block-title" data-reveal style={{ marginTop: 64 }}>{CONTACT.resumeHeading}</h2>
         <div className="resumes">
           {RESUMES.map((r, i) => (
-            <a key={r.href} className="key" href={r.href} target="_blank" rel="noopener noreferrer" data-reveal style={delay(i * 100)}>
+            <a key={r.href} className="resume" href={r.href} target="_blank" rel="noopener noreferrer" data-reveal style={delay(i * 80)}>
               <b>{r.type}</b><span>{r.description}</span><small>PDF ↗</small>
             </a>
           ))}
         </div>
 
-        <h2 className="emboss-sm sub-title" data-reveal><Wire lens>{CONTACT.directLabel}</Wire></h2>
-        <div className="links" data-reveal>
-          {social.map((s) => <a key={s.href} className="key" href={s.href} target="_blank" rel="noopener noreferrer">{s.label} ↗</a>)}
-          <a className="key" href={LINKS.zenodo} target="_blank" rel="noopener noreferrer">Zenodo ↗</a>
-          <AskKey className="key amber">Ask the Archivist</AskKey>
+        <h2 className="block-title" data-reveal style={{ marginTop: 64 }}>{CONTACT.directLabel}</h2>
+        <div className="keys" data-reveal>
+          {social.map((s) => <a key={s.href} className="btn" href={s.href} target="_blank" rel="noopener noreferrer">{s.label} <span aria-hidden="true">↗</span></a>)}
+          <a className="btn" href={LINKS.zenodo} target="_blank" rel="noopener noreferrer">Zenodo <span aria-hidden="true">↗</span></a>
         </div>
 
-        <figure className="strip" data-reveal>
-          <div className="tube"><img src={CONTACT.footerImage} alt="A browser tab strip with dozens of open tabs" loading="lazy" decoding="async" /></div>
+        <figure className="frame strip" data-reveal>
+          <img src={CONTACT.footerImage} alt="A browser tab strip with dozens of open tabs" loading="lazy" decoding="async" />
         </figure>
-        <p className="sign-off"><span>{CONTACT.copyright}</span><span>{CONTACT.locations}</span></p>
       </section>
 
       <div className="wrap">
-        <StepNav prev={{ href: '/about', title: 'About' }} next={{ href: '/', title: 'Back to the map' }} />
+        <StepNav prev={{ href: '/about', title: 'About' }} next={{ href: '/', title: 'Home' }} />
       </div>
     </main>
   )
