@@ -43,6 +43,8 @@ export const metadata: Metadata = {
     'Next.js Developer',
     'IIT Roorkee student',
     'AI Engineer Hyderabad',
+    'Product Manager Bangalore',
+    'Founder\'s Office Bangalore',
     'Product Manager India',
     'Tharun Rathod portfolio',
     'Tarun Rathod portfolio',

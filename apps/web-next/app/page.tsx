@@ -31,6 +31,7 @@ export default function Home() {
             <p className="eyebrow" data-reveal>{HOME.eyebrow}</p>
             <h1 id="who" className="name" data-reveal style={d(80)}><Wire lens>{HERO.name}</Wire></h1>
             <p className="lede" data-reveal style={d(160)}>{HOME.lede}</p>
+            <p className="otw" data-reveal style={d(200)}><i aria-hidden="true" />{HOME.availability}</p>
             <div className="background" data-reveal style={d(240)}>
               {HOME.background.map((p) => <p key={p.slice(0, 24)}>{p}</p>)}
             </div>

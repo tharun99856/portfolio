@@ -17,6 +17,7 @@ export const HOME = {
     { value: '5', label: 'research papers' },
     { value: '10+', label: 'systems shipped' }
   ],
+  availability: 'Open to work · Remote, Bangalore or Hyderabad',
   prompt: 'Pick what you’re here for.'
 };
 
@@ -35,7 +36,10 @@ const BLURB = {
   '/systems/wayfound': 'AI outing planner for Hyderabad: real venues, timings and costs for your group and budget.',
   '/systems/surgescope': 'Arc elasticity on 50,000 ride records found the 2.0x surge wall where completions fall off a cliff.',
   '/product-studies/kallu-indobevs': 'Pitched a packaged-toddy brand to IndoBevs, the company behind Bro Code. They passed, and I wrote down why.',
-  '/product-studies/bournvita-the-marketing-reset': 'A co-built marketing reset after Bournvita’s sugar row. Third of 8 finalists from 97 colleges at MarkHub24.',
+  '/product-studies/bournvita-the-marketing-reset': 'Won 3rd place at MarkHub24’s The Marketing Reset, out of 97 colleges: a co-built plan to win back parents after the sugar row.',
+  '/product-studies/helios-winter-hackathon': 'Costed three ways for India to pay for satellite checks on illegal buildings, and argued against the ₹2,796 crore one.',
+  '/ai-ml/dramadapt-qa': 'Checks Telugu dubbing scripts line by line before recording. I pre-registered the test, and it came back NO-GO.',
+  '/systems/askfirst': 'Chat agent that rescues failed cash-on-delivery orders. Asks first, confirms the exact change, writes once.',
   '/product-studies/maggi-customs': 'A 40-page product hypothesis for Nestlé India: a modular instant-noodle range for Gen Z students.',
   '/product-studies/tata-neu-product-teardown-gen-z-engagement-and': 'Why students buy once on Tata Neu and go dormant for months, and two product cases to fix it.',
   '/product-studies/edit-journey': 'Spotted a refund trap in Hyderabad Metro’s QR tickets, prototyped the fix in Figma and pitched it to them.',
@@ -53,6 +57,7 @@ const SHORT = {
   '/product-studies/edit-journey': 'Edit Journey',
   '/product-studies/food-delivery-battle': 'Food delivery battle',
   '/product-studies/bournvita-the-marketing-reset': 'Bournvita: the marketing reset',
+  '/product-studies/helios-winter-hackathon': 'HELIOS: paying for satellites',
   '/research/the-capitulation-problem': 'The Capitulation Problem',
   '/research/specialist-generalist-and-hybrid-llm': 'Specialist, generalist or hybrid LLMs',
   '/research/dual-transformer-cross-attention-multimodal': 'Dual-transformer emotion recognition',
@@ -76,7 +81,7 @@ export const TRACKS = [
     teaser: 'Strategy, pitches and zero-to-one execution.',
     headline: 'I build the company, not just the product.',
     pitch: 'Edcore is mine end to end: the problem, the product, the code, the growth and the investor deck. I take ideas to the people who can say yes, and when they say no, I write down why.',
-    items: ['/flagship/edcore', '/product-studies/kallu-indobevs', '/product-studies/bournvita-the-marketing-reset', '/product-studies/maggi-customs', '/systems/surgescope'],
+    items: ['/flagship/edcore', '/product-studies/bournvita-the-marketing-reset', '/product-studies/kallu-indobevs', '/product-studies/helios-winter-hackathon', '/product-studies/maggi-customs', '/systems/surgescope'],
     roles: ['/experience/edcore', '/experience/r-k-intelliserve-startup'],
     resume: { label: 'Founder’s Office résumé', href: LINKS.resume_founders }
   },
@@ -87,7 +92,7 @@ export const TRACKS = [
     teaser: 'Teardowns, proposals and products people use.',
     headline: 'I find where products break, then fix them.',
     pitch: 'Teardowns of Tata Neu and five food-delivery apps, a fix I pitched straight to Hyderabad Metro, and Edcore, which I run as its product owner from discovery to growth.',
-    items: ['/product-studies/tata-neu-product-teardown-gen-z-engagement-and', '/product-studies/edit-journey', '/product-studies/food-delivery-battle', '/flagship/edcore', '/ai-ml/ihateapplying'],
+    items: ['/product-studies/tata-neu-product-teardown-gen-z-engagement-and', '/systems/askfirst', '/product-studies/edit-journey', '/product-studies/food-delivery-battle', '/flagship/edcore', '/ai-ml/ihateapplying'],
     roles: ['/experience/edcore'],
     certificate: CERTIFICATES[0],
     resume: { label: 'Product Management résumé', href: LINKS.resume_ba_ux }
@@ -99,7 +104,7 @@ export const TRACKS = [
     teaser: 'How language models behave, and when to trust them.',
     headline: 'Can a model be trusted about its own answer?',
     pitch: 'Five papers across AI evaluation, behavioural AI, electrical engineering and linguistics, two of them sole-authored. My current work asks when a model’s confidence is worth believing.',
-    items: ['/research/the-capitulation-problem', '/research/specialist-generalist-and-hybrid-llm', '/research/dual-transformer-cross-attention-multimodal', '/research/phonological-fidelity-and-convergent', '/flagship/iitr-nexus', '/ai-ml/nifty-50-investment-intelligence'],
+    items: ['/research/the-capitulation-problem', '/research/specialist-generalist-and-hybrid-llm', '/research/dual-transformer-cross-attention-multimodal', '/research/phonological-fidelity-and-convergent', '/ai-ml/dramadapt-qa', '/ai-ml/nifty-50-investment-intelligence'],
     roles: ['/experience/iit-roorkee'],
     resume: { label: 'AI Research résumé', href: LINKS.resume_research }
   },
@@ -110,7 +115,7 @@ export const TRACKS = [
     teaser: 'Compilers, DNA storage and full-stack systems.',
     headline: 'I ship the whole stack, then make it fast.',
     pitch: 'An optimising compiler with three backends, a Git repository stored in simulated DNA, a campus assistant over MCP, and production work: ML pipelines at a startup and a careers platform I made 30% faster.',
-    items: ['/flagship/rune', '/flagship/genome-commit', '/flagship/iitr-nexus', '/flagship/canopy', '/systems/smartasset', '/ai-ml/phc-queue-management-system', '/systems/travelchecker', '/systems/wayfound'],
+    items: ['/flagship/rune', '/flagship/genome-commit', '/flagship/iitr-nexus', '/flagship/canopy', '/systems/smartasset', '/ai-ml/phc-queue-management-system', '/systems/travelchecker', '/systems/wayfound', '/systems/askfirst'],
     roles: ['/experience/r-k-intelliserve-startup', '/experience/hiring-bazaar-ai'],
     resume: { label: 'CV', href: LINKS.cv }
   }

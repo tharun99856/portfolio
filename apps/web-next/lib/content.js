@@ -15,7 +15,7 @@ export const ABOUT = {
   pitching: 'Lately I have been taking ideas to the people who could back them: Edcore to investors at TiDES, and a packaged-toddy brand called KALLU to IndoBevs, the company behind Bro Code. IndoBevs said no, and I wrote down why.'
 };
 
-export const ENTITY_SUMMARY = 'Tharun Rathod (also spelled Tarun Rathod) is a product engineer and AI researcher studying Electrical Engineering at IIT Roorkee, class of 2027. He is the solo founder of Edcore, an education platform with 220+ users across exam prep, college selection and career guidance, and he publishes independent research on LLM behaviour and evaluation. He works between Roorkee and Hyderabad, India.';
+export const ENTITY_SUMMARY = 'Tharun Rathod (also spelled Tarun Rathod) is a product engineer and AI researcher studying Electrical Engineering at IIT Roorkee, class of 2027. He is the solo founder of Edcore, an education platform with 220+ users across exam prep, college selection and career guidance, and he publishes independent research on LLM behaviour and evaluation. He is open to work remotely or in Bangalore or Hyderabad, India.';
 
 export const NAV_ITEMS = [
   { id: 'about', label: 'About' },
@@ -97,6 +97,31 @@ export const AI_BUILDS = [{
   ],
   status: 'The live demo runs on Streamlit’s free tier and sleeps when idle. If it asks, wake it up; that takes about a minute.',
   media: { type: 'video', src: '/projects/Nifty 50 recording.mp4', poster: '/projects/posters/nifty-50.jpg', ratio: '1916 / 866' }
+}, {
+  title: 'DramAdapt QA',
+  tagline: 'A quality gate for Telugu dubbing scripts. It checks an AI translation against the English line by line before any voice is recorded, and a human editor decides every flag.',
+  period: 'November 2026',
+  description: [
+    'The problem: an AI translation can be grammatical and still wrong as drama. A threat turns into a request, a daughter speaks to her father like a stranger, or a line runs twice as long as its time slot.',
+    'Five checks: meaning, form of address, naturalness, timing and script. Timing and script run in plain Python with no model call; the other three call a model once per scene, not once per line.',
+    'The test data is my own: an original six-episode screenplay of 184 lines, and 100 of them graded by hand in Telugu. 81 of the 100 needed revision.',
+    'Built solo for the Kuku AI Generalist assignment, in Python with Groq and Streamlit, with 109 self-tests.'
+  ],
+  highlightsLabel: 'What the test said',
+  highlights: [
+    'I wrote the pass rule before the run: the five checks had to beat one generic prompt at similar precision. They did not, so the verdict is NO-GO, and it stays recorded that way.',
+    'As a shortlist it works: it flagged 80 of the 81 lines the reviewer marked. As a diagnosis it is weak: 174 flags at 0.51 precision, against 0.90 for the generic prompt.',
+    'The script check found 22 of 24 problems with no false alarms and timing found 18 of 19. Meaning was the weakest, at 10 of 46.',
+    'The write-up logs 29 failures, one of them in my own evaluation: an AI assistant invented ten rows of the grading sheet. Those grades were thrown out and that block re-graded from the file.'
+  ],
+  tags: ['AI', 'LLM Evaluation', 'Python', 'Streamlit', 'Localization'],
+  links: [
+    { label: 'Live app', href: 'https://dramadapt-app.streamlit.app/' },
+    { label: 'GitHub', href: 'https://github.com/tharun99856/dramadapt-qa' },
+    { label: 'Two-page summary (PDF)', href: 'https://github.com/tharun99856/dramadapt-qa/blob/master/DramAdapt_QA_solution.pdf' }
+  ],
+  status: 'The live app runs on Streamlit’s free tier and sleeps when idle. If it asks, wake it up; that takes about a minute.',
+  media: { type: 'video', src: '/projects/dramadapt-qa-walkthrough.mp4', poster: '/projects/posters/dramadapt-qa.jpg', ratio: '1500 / 1120' }
 }];
 
 // DEV TOOLS PROJECTS
@@ -175,12 +200,38 @@ export const DEV_TOOLS = [{
   ],
   tags: ['Analytics', 'Python', 'Pandas', 'Arc Elasticity', 'Excel'],
   links: [{ label: 'View Analysis', href: 'https://drive.google.com/drive/folders/1YzhIeFH4Wl6WVl11KiILsn7486ERqi3D' }]
+}, {
+  title: 'AskFirst',
+  tagline: 'A chat agent that rescues failed cash-on-delivery orders. It asks the customer what would fix it, repeats the exact change back, and only then writes it to the courier’s system.',
+  period: 'December 2026',
+  description: [
+    'The brief: about 18% of cash-on-delivery parcels fail on the first attempt. A 40-person desk calls customers from a spreadsheet and reaches about 35% of them, and every return costs the brand ₹150 to ₹200 in freight.',
+    'The pilot target: cut returns on pilot brands from 31% to under 24% in four weeks, with re-attempts succeeding more than 70% of the time.',
+    'AskFirst messages the customer in English, Hinglish, Hindi or Tamil, works out what would fix it (a new slot, a corrected address, paying online, or a return), confirms the change and writes it once.',
+    'A desk console shows every chat and its timeline, and lets a person take over. Built against a pilot pack for Dellivery: 2,000 failed-delivery events and a sandbox TMS.'
+  ],
+  highlightsLabel: 'The five rules',
+  highlights: [
+    'Ask first, write once: nothing reaches the TMS without a clear yes to the exact change. STOP is the only exception.',
+    'Code decides and the model only reads. Rules handle most messages, and every reply is a reviewed template.',
+    'No address or phone number reaches the model: text is masked first, and address chats never go to it.',
+    'Never say “booked” early: only after the TMS confirms, with the same idempotency key on every retry.',
+    'When unsure, hand over to the desk.'
+  ],
+  tags: ['AI', 'Python', 'FastAPI', 'PostgreSQL', 'Logistics'],
+  links: [
+    { label: 'Live app', href: 'https://askfirst-04bz.onrender.com' },
+    { label: 'GitHub', href: 'https://github.com/tharun99856/India-Acciojob' }
+  ],
+  status: 'The live app runs on Render’s free tier and can take a minute to wake up. It is hosted until at least 31 January 2027.',
+  media: { type: 'image', src: '/projects/askfirst.jpg', ratio: '1180 / 664' }
 }];
 
 // PRODUCT STUDIES - CASES AND BATTLES
 export const UX_WORK = [{
   title: 'MAGGI CUSTOMS - Product Proposal for Nestlé India',
   type: 'case',
+  period: 'September 2026',
   description: 'A complete product hypothesis for Nestlé India proposing a modular instant-noodle ecosystem (MAGGI CUSTOMS) targeting Gen Z college students. 40-page document covering market opportunity, product architecture (MAGGI DUO, Flavor Sachets, Bowl format, Campus Bowl Lab), validation plan, retailer economics, and commercial case. Includes consumer hypotheses, campus pilot methodology, metrics framework, and illustrative scenario modeling.',
   highlights: [
     'Core thesis: Move from "Which MAGGI should I buy?" to "How do I want my MAGGI today?" - modular customization without sacrificing affordability',
@@ -191,7 +242,8 @@ export const UX_WORK = [{
     'Written as a formal product brief with hypothesis tags (VERIFIED, REPORTED, TO CONFIRM, ILLUSTRATIVE) and evidence register'
   ],
   tags: ['Product Strategy', 'Consumer Research', 'Market Analysis', 'FMCG', 'Business Case', 'Stakeholder Docs'],
-  links: [{ label: 'View Full Proposal (PDF)', href: 'https://drive.google.com/file/d/1RAWSlQ484d5PxolH5_sB3ATIoY3f0QR5/view' }]
+  links: [{ label: 'Read the 40-page proposal (PDF)', href: '/projects/maggi-customs-proposal.pdf' }],
+  media: { type: 'image', src: '/projects/maggi-customs-cover.jpg', ratio: '16 / 10' }
 }, {
   title: 'Tata Neu Product Teardown: Gen Z Engagement & Retention',
   type: 'case',
@@ -258,10 +310,12 @@ export const PITCHES = [{
   ],
   insight: 'Nothing has been made or tested. KALLU is a concept, and every figure in the pitch was an estimate or a target, marked that way in the deck.',
   tags: ['Product Strategy', 'Business Case', 'Alcobev', 'Regulatory Research', 'Stakeholder Comms'],
-  links: []
+  status: 'The deck here leaves out one slide, which named advisers who have not formally signed on.',
+  links: [{ label: 'Read the pitch deck (PDF)', href: '/projects/kallu-indobevs-deck.pdf' }],
+  media: { type: 'image', src: '/projects/kallu-cover.jpg', ratio: '16 / 9' }
 }, {
   title: 'Bournvita: The Marketing Reset',
-  tagline: 'A marketing reset for Cadbury Bournvita after its sugar row. Third place at MarkHub24’s The Marketing Reset, among 8 finalist teams from 97 colleges.',
+  tagline: 'Won 3rd place at MarkHub24’s The Marketing Reset, among 8 finalist teams from 97 colleges, with a marketing reset for Cadbury Bournvita after its sugar row.',
   period: 'December 2026',
   outcome: '3rd place',
   credit: 'I built this deck with Shreya Jain of Great Lakes Institute of Management. She presented it, and the official result is in her name.',
@@ -277,7 +331,29 @@ export const PITCHES = [{
     'Organised by MarkHub24 with CCHRD, ARKA JAIN University. The grand finale ran online on 18 December 2026; IIM Lucknow won and Masters’ Union came second.'
   ],
   tags: ['Marketing Strategy', 'Brand Positioning', 'Consumer Research', 'FMCG', 'Case Competition'],
-  links: []
+  links: [{ label: 'Read the deck (PDF)', href: '/projects/bournvita-marketing-reset-deck.pdf' }],
+  media: { type: 'image', src: '/projects/bournvita-cover.jpg', ratio: '16 / 9' }
+}, {
+  title: 'HELIOS Winter Hackathon - Financing Earth Observation',
+  tagline: 'Should India pay for a private satellite constellation to catch unauthorised buildings? We costed three ways to do it and recommended against the satellites.',
+  period: 'December 2026',
+  outcome: 'Submitted, results pending',
+  credit: 'Entered as Team JADALU from IIT Roorkee, in the hackathon’s policy track.',
+  description: [
+    'The question: how should India pay for satellite-based detection of buildings put up without permission?',
+    'Option one, a private constellation for ₹2,796 crore, fails in all nine pricing scenarios: ₹435 crore of yearly revenue does not cover ₹559 crore of running costs.',
+    'Option two, free Sentinel-2 imagery plus ground teams for ₹10 crore, works in the moderate case, but only if about 5% of buildings break the rules, most cases succeed in court and cities share the revenue.',
+    'Option three, a government service on existing ISRO satellites, returns ₹1.45 for every rupee with a two-year payback and less execution risk. That was our recommendation, with option two as a pilot.'
+  ],
+  highlightsLabel: 'What we built',
+  highlights: [
+    'A Google Earth Engine pipeline on real imagery of Kondapur, Hyderabad: 1,000 detected building changes, exported as GeoJSON.',
+    'A financial model for each option in Python, every assumption in one config file, and a script that re-checks the numbers.',
+    'A review tool for checking detections by hand against satellite basemaps, marking each true, false or unclear while it tracks precision.'
+  ],
+  tags: ['Public Policy', 'Business Case', 'Financial Modelling', 'Python', 'Case Competition'],
+  links: [{ label: 'GitHub', href: 'https://github.com/tharun99856/winterhachathon' }],
+  media: { type: 'image', src: '/projects/helios-review-tool.jpg', ratio: '1600 / 1000' }
 }];
 
 export const CERTIFICATES = [{
@@ -423,5 +499,6 @@ export const CONTACT = {
   email: 'tharunrathod2005@gmail.com',
   footerImage: '/footer-image.jpg',
   copyright: '© 2026 Tharun Rathod - Engineering, Products & Research',
-  locations: 'Roorkee / Hyderabad / Remote'
+  availability: 'Open to work: Remote, Bangalore or Hyderabad',
+  locations: 'Open to work · Remote · Bangalore · Hyderabad'
 };

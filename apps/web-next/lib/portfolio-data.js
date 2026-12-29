@@ -79,7 +79,7 @@ export const FLAGSHIP = [{
     { value: '25', label: 'Data Fields' }
   ],
   tags: ['Education', 'Next.js 16', 'MongoDB', 'NextAuth', 'TypeScript'],
-  links: [{ label: 'edcore.tech', href: LINKS.edcore }],
+  links: [{ label: 'edcore.tech', href: LINKS.edcore }, { label: 'MCP server', href: 'https://github.com/tharun99856/edcore-mcp' }],
   media: { type: 'video', src: '/projects/edcore recording.mp4', poster: '/projects/posters/edcore.jpg', ratio: '16 / 9' },
   gallery: [
     { src: '/projects/edcore-dashboard.jpg', alt: 'Edcore dashboard: college matches for a TG EAPCET rank, marked reach or likely', ratio: '1600 / 751' },
