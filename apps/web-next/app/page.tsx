@@ -14,7 +14,7 @@ export const metadata: Metadata = {
     type: 'profile',
     url: '/',
     title: 'Tharun Rathod: Product Engineer & AI Researcher at IIT Roorkee',
-    description: 'Founder of Edcore. Founder’s office, product, AI research and engineering work: pitches, teardowns, five research papers and 10+ shipped systems.',
+    description: 'Founder of EDcore. Founder’s office, product, AI research and engineering work: pitches, teardowns, five research papers and 10+ shipped systems.',
     images: ['/tharun-rathod-og.jpg']
   }
 }
@@ -44,7 +44,7 @@ export default function Home() {
             </div>
           </div>
           <figure className="portrait" data-reveal style={d(200)}>
-            <img src="/tharun-rathod-portrait.jpeg" alt="Tharun Rathod, founder of Edcore, outside a heritage building at IIT Roorkee" width={1440} height={1440} fetchPriority="high" />
+            <img src="/tharun-rathod-portrait.jpeg" alt="Tharun Rathod, founder of EDcore, outside a heritage building at IIT Roorkee" width={1440} height={1440} fetchPriority="high" />
           </figure>
         </section>
 

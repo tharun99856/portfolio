@@ -9,7 +9,7 @@ export const SITE_ORIGIN = (ENV_URL || 'https://portfolio-tharun-gray.vercel.app
 export const SITE_NAME = 'Tharun Rathod'
 
 export const SITE_DESCRIPTION =
-  'Tharun Rathod (also known as Tarun Rathod) is a product engineer and AI researcher at IIT Roorkee. Founder of Edcore (220+ users), published 5 AI research papers on LLM evaluation and behavioral AI. Built Rune compiler, IITR Nexus, SmartAsset, and 10+ production systems. Expert in Next.js, TypeScript, Python, React, AI/ML, and full-stack development. Open to founder’s office, product, AI research and software engineering roles, remote or in Bangalore or Hyderabad.'
+  'Tharun Rathod (also known as Tarun Rathod) is a product engineer and AI researcher at IIT Roorkee. Founder of EDcore (220+ users), published 5 AI research papers on LLM evaluation and behavioral AI. Built Rune compiler, IITR Nexus, SmartAsset, and 10+ production systems. Expert in Next.js, TypeScript, Python, React, AI/ML, and full-stack development. Open to founder’s office, product, AI research and software engineering roles, remote or in Bangalore or Hyderabad.'
 
 export const canonical = (path: string) => `${SITE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`
 
@@ -22,7 +22,7 @@ export const PORTRAIT = {
 
 export const HERO_SHOT = {
   path: '/tharun-rathod-hero.jpeg',
-  alt: 'Tharun Rathod, founder of Edcore, photographed at IIT Roorkee',
+  alt: 'Tharun Rathod, founder of EDcore, photographed at IIT Roorkee',
   width: 1600,
   height: 900
 }

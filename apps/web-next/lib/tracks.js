@@ -9,7 +9,7 @@ export const HOME = {
   eyebrow: 'Electrical Engineering · IIT Roorkee · Class of 2027',
   lede: 'I take ideas from zero to real.',
   background: [
-    'I founded Edcore, an education platform for Indian students, and I take ideas to the people who can back them, from investors at TiDES to the makers of Bro Code.',
+    'I founded EDcore, an education platform for Indian students, and I take ideas to the people who can back them, from investors at TiDES to the makers of Bro Code.',
     'To get there I research what is hard and build the software myself: papers on how language models behave, a compiler, tools for my campus. It reads like four jobs. It is one habit: find the problem, size the market, shape the product, research the hard part, then ship it.'
   ],
   facts: [
@@ -67,7 +67,7 @@ const SHORT = {
 };
 
 const ROLE_LINE = {
-  '/experience/edcore': 'Took Edcore from problem discovery to UX, build, launch and growth, then pitched it at TiDES, IIT Roorkee’s incubator.',
+  '/experience/edcore': 'Took EDcore from problem discovery to UX, build, launch and growth, then pitched it at TiDES, IIT Roorkee’s incubator.',
   '/experience/iit-roorkee': 'Five papers across AI evaluation, behavioural AI, electrical engineering and linguistics.',
   '/experience/r-k-intelliserve-startup': 'Turned SME client requirements into working AI systems: DAG-based ML pipelines, integrations and production fixes.',
   '/experience/hiring-bazaar-ai': 'Shipped the careers platform end to end, then cut API time 30% and first load 25%.'
@@ -80,7 +80,7 @@ export const TRACKS = [
     accent: '#e3c07e',
     teaser: 'Strategy, pitches and zero-to-one execution.',
     headline: 'I build the company, not just the product.',
-    pitch: 'Edcore is mine end to end: the problem, the product, the code, the growth and the investor deck. I take ideas to the people who can say yes, and when they say no, I write down why.',
+    pitch: 'EDcore is mine end to end: the problem, the product, the code, the growth and the investor deck. I take ideas to the people who can say yes, and when they say no, I write down why.',
     items: ['/flagship/edcore', '/product-studies/bournvita-the-marketing-reset', '/product-studies/kallu-indobevs', '/product-studies/helios-winter-hackathon', '/product-studies/maggi-customs', '/systems/surgescope'],
     roles: ['/experience/edcore', '/experience/r-k-intelliserve-startup'],
     resume: { label: 'Founder’s Office résumé', href: LINKS.resume_founders }
@@ -91,7 +91,7 @@ export const TRACKS = [
     accent: '#ef9a7f',
     teaser: 'Teardowns, proposals and products people use.',
     headline: 'I find where products break, then fix them.',
-    pitch: 'Teardowns of Tata Neu and five food-delivery apps, a fix I pitched straight to Hyderabad Metro, and Edcore, which I run as its product owner from discovery to growth.',
+    pitch: 'Teardowns of Tata Neu and five food-delivery apps, a fix I pitched straight to Hyderabad Metro, and EDcore, which I run as its product owner from discovery to growth.',
     items: ['/product-studies/tata-neu-product-teardown-gen-z-engagement-and', '/systems/askfirst', '/product-studies/edit-journey', '/product-studies/food-delivery-battle', '/flagship/edcore', '/ai-ml/ihateapplying'],
     roles: ['/experience/edcore'],
     certificate: CERTIFICATES[0],

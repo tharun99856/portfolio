@@ -16,7 +16,7 @@ Language: English
 /* THANKS */
 
 IIT Roorkee for the education
-Every user who gave feedback on Edcore
+Every user who gave feedback on EDcore
 The open-source community for the tools
 
 ---

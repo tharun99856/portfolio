@@ -61,7 +61,7 @@ export const RESUMES = [
 ];
 
 export const FLAGSHIP = [{
-  name: 'Edcore',
+  name: 'EDcore',
   tagline: 'All-in-one education OS for Indian students - live with 220+ users across exam prep, college selection, and career guidance.',
   description: [
     'Four production modules in one Next.js 16 monolith: ExamNotifi, CollegeTracker, Tutorix, NextTalk',
@@ -69,9 +69,9 @@ export const FLAGSHIP = [{
     'Cross-module state management and notification engine tracking user behavior across features',
     'Grew to 220+ users organically through distribution experiments',
     '150K+ Google search impressions and 300 clicks in November 2026, with ₹0 spent on ads',
-    'Built the investor deck and pitched Edcore at TiDES, IIT Roorkee’s incubator; started B2B outreach to junior colleges in Telangana and Andhra Pradesh'
+    'Built the investor deck and pitched EDcore at TiDES, IIT Roorkee’s incubator; started B2B outreach to junior colleges in Telangana and Andhra Pradesh'
   ],
-  insight: 'The real moat isn\'t the code - it\'s the 2,000+ college dataset curated across 25 fields (hostel vibe, coding culture, campus life, placements, city tier, faculty, infrastructure, location advantages). Competitors have college names. Edcore has the depth students actually need to decide. The dataset took months of manual curation and is harder to replicate than the entire platform.',
+  insight: 'The real moat isn\'t the code - it\'s the 2,000+ college dataset curated across 25 fields (hostel vibe, coding culture, campus life, placements, city tier, faculty, infrastructure, location advantages). Competitors have college names. EDcore has the depth students actually need to decide. The dataset took months of manual curation and is harder to replicate than the entire platform.',
   metrics: [
     { value: '220+', label: 'Active Users' },
     { value: '4', label: 'Live Modules' },
@@ -82,8 +82,8 @@ export const FLAGSHIP = [{
   links: [{ label: 'edcore.tech', href: LINKS.edcore }, { label: 'MCP server', href: 'https://github.com/tharun99856/edcore-mcp' }],
   media: { type: 'video', src: '/projects/edcore recording.mp4', poster: '/projects/posters/edcore.jpg', ratio: '16 / 9' },
   gallery: [
-    { src: '/projects/edcore-dashboard.jpg', alt: 'Edcore dashboard: college matches for a TG EAPCET rank, marked reach or likely', ratio: '1600 / 751' },
-    { src: '/projects/edcore-examnotifi.jpg', alt: 'ExamNotifi, Edcore’s exam finder: pick a course and exam type to see deadlines and eligibility', ratio: '1600 / 763' }
+    { src: '/projects/edcore-dashboard.jpg', alt: 'EDcore dashboard: college matches for a TG EAPCET rank, marked reach or likely', ratio: '1600 / 751' },
+    { src: '/projects/edcore-examnotifi.jpg', alt: 'ExamNotifi, EDcore’s exam finder: pick a course and exam type to see deadlines and eligibility', ratio: '1600 / 763' }
   ]
 }, {
   name: 'Genome Commit',

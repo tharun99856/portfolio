@@ -47,7 +47,7 @@ export default function ArticlesPage() {
           <section className="content-section" data-reveal>
             <h2 className="section-title">LinkedIn Posts</h2>
             <p className="section-intro">
-              Product teardowns, behavioral economics, AI research findings, and building Edcore in public.
+              Product teardowns, behavioral economics, AI research findings, and building EDcore in public.
             </p>
             <div className="articles-grid">
               {linkedin.map((post) => (

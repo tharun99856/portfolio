@@ -43,13 +43,13 @@ export const LINKEDIN_POSTS = [
     relatedWork: null
   },
   {
-    title: 'Edcore College Shortlisting Tool',
+    title: 'EDcore College Shortlisting Tool',
     slug: 'edcore-college-shortlist',
     date: '2024-12-18',
-    description: 'A shortlist of 40 colleges isn\'t a shortlist - it\'s a panic. Edcore helps you shortlist and rank them, drag into the order you\'d really pick.',
-    excerpt: 'A shortlist of 40 colleges isn\'t a shortlist - it\'s a panic. Edcore helps predict, compare, shortlist, and make informed decisions. How many colleges were on your list?',
+    description: 'A shortlist of 40 colleges isn\'t a shortlist - it\'s a panic. EDcore helps you shortlist and rank them, drag into the order you\'d really pick.',
+    excerpt: 'A shortlist of 40 colleges isn\'t a shortlist - it\'s a panic. EDcore helps predict, compare, shortlist, and make informed decisions. How many colleges were on your list?',
     url: 'https://www.linkedin.com/feed/update/urn:li:activity:7518583030157103104/',
-    tags: ['Edcore', 'Education', 'College Selection', 'Product', 'EdTech'],
+    tags: ['EDcore', 'Education', 'College Selection', 'Product', 'EdTech'],
     relatedWork: '/flagship/edcore'
   }
 ];
@@ -100,7 +100,7 @@ export const EXTERNAL_CONTENT_META = {
   keywords: [
     'Tharun Rathod articles',
     'Tharun Rathod LinkedIn posts',
-    'Edcore blog',
+    'EDcore blog',
     'Product analysis',
     'AI research writing',
     'Technical writing India',

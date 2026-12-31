@@ -5,17 +5,17 @@ export const HERO = {
   name: 'Tharun Rathod',
   title: 'Product Engineer',
   subtitle: 'Building AI-first products at IIT Roorkee',
-  description: 'Product Manager and AI Engineer. Built Edcore (220+ users), published 5 research papers, and shipped 10+ production systems. I solve real problems with code, design, and data.',
+  description: 'Product Manager and AI Engineer. Built EDcore (220+ users), published 5 research papers, and shipped 10+ production systems. I solve real problems with code, design, and data.',
   cta: { label: 'View Flagship Work', href: '#flagship' }
 };
 
 export const ABOUT = {
-  lead: 'Founder-engineer. I take products from zero to live: the problem, the product, the code and the growth. Edcore is the main one, with four live modules; Rune, SmartAsset and seven more shipped projects sit around it.',
-  body: 'My B.Tech is in Electrical Engineering; the building happened alongside it, mostly solo, across education (Edcore), healthcare (a PHC queue system), developer tools (MCP servers, repository maps) and enterprise systems. The degree taught me circuits. Building taught me customer discovery, unit economics, retention loops and shipping fast under constraints.',
-  pitching: 'Lately I have been taking ideas to the people who could back them: Edcore to investors at TiDES, and a packaged-toddy brand called KALLU to IndoBevs, the company behind Bro Code. IndoBevs said no, and I wrote down why.'
+  lead: 'Founder-engineer. I take products from zero to live: the problem, the product, the code and the growth. EDcore is the main one, with four live modules; Rune, SmartAsset and seven more shipped projects sit around it.',
+  body: 'My B.Tech is in Electrical Engineering; the building happened alongside it, mostly solo, across education (EDcore), healthcare (a PHC queue system), developer tools (MCP servers, repository maps) and enterprise systems. The degree taught me circuits. Building taught me customer discovery, unit economics, retention loops and shipping fast under constraints.',
+  pitching: 'Lately I have been taking ideas to the people who could back them: EDcore to investors at TiDES, and a packaged-toddy brand called KALLU to IndoBevs, the company behind Bro Code. IndoBevs said no, and I wrote down why.'
 };
 
-export const ENTITY_SUMMARY = 'Tharun Rathod (also spelled Tarun Rathod) is a product engineer and AI researcher studying Electrical Engineering at IIT Roorkee, class of 2027. He is the solo founder of Edcore, an education platform with 220+ users across exam prep, college selection and career guidance, and he publishes independent research on LLM behaviour and evaluation. He is open to work remotely or in Bangalore or Hyderabad, India.';
+export const ENTITY_SUMMARY = 'Tharun Rathod (also spelled Tarun Rathod) is a product engineer and AI researcher studying Electrical Engineering at IIT Roorkee, class of 2027. He is the solo founder of EDcore, an education platform with 220+ users across exam prep, college selection and career guidance, and he publishes independent research on LLM behaviour and evaluation. He is open to work remotely or in Bangalore or Hyderabad, India.';
 
 export const NAV_ITEMS = [
   { id: 'about', label: 'About' },
@@ -397,9 +397,9 @@ export const RESEARCH = [{
 // WORK EXPERIENCE
 export const EXPERIENCE = [{
   role: 'Founder and Product Engineer',
-  company: 'Edcore',
+  company: 'EDcore',
   period: 'June 2025 - Present',
-  description: 'Built and launched an education platform helping Indian students discover colleges, exams, mentors, and career pathways. Grew the platform to 220+ users through organic distribution and experimentation; in November 2026 it drew 150K+ Google search impressions and 300 clicks with ₹0 spent on ads. Built the investor deck and pitched Edcore at TiDES, IIT Roorkee’s incubator, and started B2B outreach to junior colleges in Telangana and Andhra Pradesh. Took Edcore from problem discovery → UX → full-stack development → deployment → user acquisition.',
+  description: 'Built and launched an education platform helping Indian students discover colleges, exams, mentors, and career pathways. Grew the platform to 220+ users through organic distribution and experimentation; in November 2026 it drew 150K+ Google search impressions and 300 clicks with ₹0 spent on ads. Built the investor deck and pitched EDcore at TiDES, IIT Roorkee’s incubator, and started B2B outreach to junior colleges in Telangana and Andhra Pradesh. Took EDcore from problem discovery → UX → full-stack development → deployment → user acquisition.',
   tags: ['Next.js', 'PostgreSQL', 'NextAuth', 'Product Ownership', 'User Acquisition']
 }, {
   role: 'Independent Researcher',
